@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Security and data handling — MXGlide</title>
+  <meta name="description" content="What MXGlide stores during an email migration, how mailbox credentials are encrypted and erased, and how accounts and reseller keys are protected.">
+  <link rel="canonical" href="https://mxglide.com/security.html">
+  <meta name="theme-color" content="#050910">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MXGlide">
+  <meta property="og:title" content="MXGlide security and data handling">
+  <meta property="og:description" content="What is stored during a migration, for how long, and how it is protected.">
+  <meta property="og:url" content="https://mxglide.com/security.html">
+  <meta property="og:image" content="https://mxglide.com/assets/img/og.png">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/mxglide.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg fixed-top mx-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="./" aria-label="MXGlide home">
+      <img src="assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+        <li class="nav-item"><a class="nav-link" href="./#features">features</a></li>
+        <li class="nav-item"><a class="nav-link" href="./#how">how it works</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="security.html">security</a></li>
+        <li class="nav-item"><a class="nav-link" href="resellers.html">resellers</a></li>
+        <li class="nav-item"><a class="nav-link" href="./#faq">faq</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-light btn-sm" href="resellers.html">Sell MXGlide</a>
+        <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="page-head mx-grid-bg">
+    <div class="container">
+      <span class="kicker">security</span>
+      <h1>Security and data handling.</h1>
+      <p>A plain description of what MXGlide stores while it moves your mail, how long it keeps it, and what protects it.</p>
+    </div>
+  </header>
+
+  <div class="container doc">
+    <div class="row g-5">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="toc" aria-label="On this page">
+          <p class="label-mono mb-2">on this page</p>
+          <a href="#stored">What is stored</a>
+          <a href="#credentials">Mailbox credentials</a>
+          <a href="#microsoft">Microsoft 365 sign-in</a>
+          <a href="#transit">Connections</a>
+          <a href="#accounts">Your MXGlide account</a>
+          <a href="#app">Application hardening</a>
+          <a href="#report">Reporting a problem</a>
+        </nav>
+      </aside>
+
+      <div class="col-lg-9">
+        <h2 id="stored">What is stored</h2>
+        <div class="table-wrap">
+          <table class="table table-term">
+            <thead><tr><th>Data</th><th>Stored?</th><th>For how long</th></tr></thead>
+            <tbody>
+              <tr><td>Message content and attachments</td><td class="text-ok mono">no</td><td>Streamed from source to destination. Never written to MXGlide storage.</td></tr>
+              <tr><td>Mailbox passwords</td><td class="text-warn mono">briefly</td><td>Encrypted while a job is queued or running. Erased when it ends.</td></tr>
+              <tr><td>Microsoft 365 tokens</td><td class="text-warn mono">encrypted</td><td>Until you disconnect the Microsoft account or the MXGlide account is closed.</td></tr>
+              <tr><td>Job details and logs</td><td class="text-warn mono">yes</td><td>Server names, mailbox addresses, folder names and message counts, until you delete the job.</td></tr>
+              <tr><td>Payment details</td><td class="text-ok mono">no</td><td>MXGlide takes no payments. Billing happens at your provider.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="credentials">Mailbox credentials</h2>
+        <ul>
+          <li>Passwords are encrypted with AES-256-GCM before they are saved. The key is kept in server configuration, separate from the database.</li>
+          <li>They are decrypted only by the background worker at the moment a job starts, and handed to the sync engine through a private file that is removed when the run ends.</li>
+          <li>When a job completes, is cancelled, or fails for the last time, the stored passwords are erased. Running the same mailbox again later means entering the password again.</li>
+          <li>Passwords are never shown back in the interface and never written to job logs.</li>
+        </ul>
+
+        <h2 id="microsoft">Microsoft 365 sign-in</h2>
+        <p>Microsoft 365 mailboxes are connected with Microsoft's own sign-in page. MXGlide receives a token limited to IMAP mail access and never sees the account password. Tokens are stored encrypted. You can disconnect a Microsoft account from the Account page at any time, and revoke access from the Microsoft side under <em>My Apps</em>.</p>
+
+        <h2 id="transit">Connections</h2>
+        <ul>
+          <li>Connections to mail servers always use TLS, either IMAP over SSL on port 993 or STARTTLS on port 143. Plain-text IMAP is refused.</li>
+          <li>The site and app are served only over HTTPS, with HSTS.</li>
+          <li>MXGlide will not connect to private or internal network addresses.</li>
+        </ul>
+
+        <h2 id="accounts">Your MXGlide account</h2>
+        <ul>
+          <li>Accounts are created by your provider. There is no public sign-up form to attack.</li>
+          <li>Sign-in from your provider's client area uses a link that works once and expires after two minutes.</li>
+          <li>Account passwords, where set, are stored as salted hashes. Repeated failed sign-ins are rate-limited.</li>
+          <li>Sessions end after 30 minutes without activity.</li>
+          <li>Each account sees only its own jobs and logs.</li>
+        </ul>
+
+        <h2 id="app">Application hardening</h2>
+        <ul>
+          <li>A strict Content Security Policy: scripts, styles and fonts load only from MXGlide itself. No third-party trackers or CDNs.</li>
+          <li>Every form and state-changing request carries an anti-forgery token.</li>
+          <li>The sync engine is started without a shell, so mailbox names and server names can never be interpreted as commands.</li>
+          <li>Application code, configuration and logs live outside the public web folder.</li>
+          <li>Reseller API secrets are stored as hashes and can be restricted to specific IP addresses.</li>
+        </ul>
+
+        <h2 id="report">Reporting a problem</h2>
+        <p>Found something that looks wrong? Please <a href="https://www.thexyz.com/contact" rel="noopener">contact us</a> with the details before sharing it publicly, and give us a reasonable chance to fix it.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="mx-footer py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a href="./" aria-label="MXGlide home"><img src="assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy"></a>
+      <div class="d-flex flex-wrap gap-4">
+        <a href="./">Home</a>
+        <a href="resellers.html">Resellers</a>
+        <a href="https://www.thexyz.com/contact" rel="noopener">Contact</a>
+        <a href="https://app.mxglide.com/login">Log in</a>
+      </div>
+    </div>
+    <hr class="my-4">
+    <p class="mono fs-8 mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+  </div>
+</footer>
+
+<script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

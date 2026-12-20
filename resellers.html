@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Reseller guide — MXGlide</title>
+  <meta name="description" content="Sell email migrations from your own store. Install the MXGlide WHMCS module, set your price, and provision customers automatically with single sign-on.">
+  <link rel="canonical" href="https://mxglide.com/resellers.html">
+  <meta name="theme-color" content="#050910">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MXGlide">
+  <meta property="og:title" content="MXGlide reseller guide">
+  <meta property="og:description" content="WHMCS module, provisioning API and single sign-on for hosting providers and MSPs.">
+  <meta property="og:url" content="https://mxglide.com/resellers.html">
+  <meta property="og:image" content="https://mxglide.com/assets/img/og.png">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/mxglide.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg fixed-top mx-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="./" aria-label="MXGlide home">
+      <img src="assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+        <li class="nav-item"><a class="nav-link" href="./#features">features</a></li>
+        <li class="nav-item"><a class="nav-link" href="./#how">how it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="security.html">security</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="resellers.html">resellers</a></li>
+        <li class="nav-item"><a class="nav-link" href="./#faq">faq</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-light btn-sm" href="https://www.thexyz.com/contact" rel="noopener">Get credentials</a>
+        <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="page-head mx-grid-bg">
+    <div class="container">
+      <span class="kicker">reseller guide</span>
+      <h1>Sell migrations from your own store.</h1>
+      <p>MXGlide takes no payments and has no public sign-up. Every account is created by a partner. You set the price and bill your customer; the module provisions the account and signs them in.</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a class="btn btn-primary" href="downloads/mxglide-whmcs.zip" download>Download WHMCS module <i class="bi bi-download" aria-hidden="true"></i></a>
+        <a class="btn btn-outline-light" href="https://www.thexyz.com/contact" rel="noopener">Request API credentials</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container doc">
+    <div class="row g-5">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="toc" aria-label="On this page">
+          <p class="label-mono mb-2">on this page</p>
+          <a href="#model">How it is sold</a>
+          <a href="#whmcs">WHMCS setup</a>
+          <a href="#product">Create the product</a>
+          <a href="#actions">What each action does</a>
+          <a href="#api">API reference</a>
+          <a href="#keys">Protecting your keys</a>
+        </nav>
+      </aside>
+
+      <div class="col-lg-9">
+        <h2 id="model">How it is sold</h2>
+        <p>An MXGlide account comes with a number of <strong>mailboxes</strong>. One mailbox is one source-to-destination pair, for example <code>anna@old.example</code> to <code>anna@new.example</code>. Running the same pair again, to pick up new mail before cutover, does not use another mailbox.</p>
+        <p>You decide how to package that: a fixed bundle, a per-mailbox quantity the customer picks at checkout, or a free add-on with a hosting plan. MXGlide never contacts or bills your customers.</p>
+
+        <h2 id="whmcs">WHMCS setup</h2>
+        <ol>
+          <li>Unzip the module and copy the <code>mxglide</code> folder to <code>&lt;whmcs&gt;/modules/servers/mxglide/</code>.</li>
+          <li>Go to <strong>System Settings → Servers → Add New Server</strong> and choose the module <strong>MXGlide Email Migration</strong>.</li>
+          <li>Fill in the server details:</li>
+        </ol>
+        <div class="table-wrap">
+          <table class="table table-term">
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Hostname</td><td><code>app.mxglide.com</code></td></tr>
+              <tr><td class="mono">Username</td><td>Your reseller API key (starts with <code>mxk_</code>)</td></tr>
+              <tr><td class="mono">Password</td><td>Your reseller API secret</td></tr>
+              <tr><td class="mono">Secure</td><td>Ticked. The module always uses HTTPS.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Click <strong>Test Connection</strong>. It should report success. If it does not, the exact error is in <strong>System Logs → Module Log</strong>.</p>
+
+        <h2 id="product">Create the product</h2>
+        <ol>
+          <li><strong>System Settings → Products/Services → Create a New Product</strong>. Product type: <em>Other</em>.</li>
+          <li>On <strong>Module Settings</strong>, pick <strong>MXGlide Email Migration</strong> and set <strong>Mailboxes</strong> to the number this product includes.</li>
+          <li>Turn <strong>Require Domain</strong> off, and set automatic setup to run when the first payment is received.</li>
+          <li>Set your own price on the <strong>Pricing</strong> tab. One-time pricing suits a single migration project; recurring works if you offer it as an ongoing service.</li>
+        </ol>
+        <h3>Letting the customer choose a quantity</h3>
+        <p>Add a configurable option named <strong>Mailboxes</strong> (type <em>Quantity</em> or <em>Dropdown</em>) and attach it to the product. When present, it overrides the fixed number in Module Settings. For dropdowns, start each label with the number, such as <code>25 mailboxes</code>.</p>
+
+        <h2 id="actions">What each action does</h2>
+        <div class="table-wrap">
+          <table class="table table-term">
+            <thead><tr><th>WHMCS event</th><th>MXGlide effect</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Create</td><td>Account created with the chosen number of mailboxes.</td></tr>
+              <tr><td class="mono">Suspend</td><td>Sign-in disabled and running jobs stopped.</td></tr>
+              <tr><td class="mono">Unsuspend</td><td>Sign-in restored.</td></tr>
+              <tr><td class="mono">Terminate</td><td>Account closed, jobs stopped, and any stored mailbox credentials erased.</td></tr>
+              <tr><td class="mono">Change Package</td><td>Mailbox allowance updated to the new product or option.</td></tr>
+              <tr><td class="mono">Client area button</td><td>One-click sign-in to MXGlide. The link works once and expires after two minutes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="api">API reference</h2>
+        <p>Not on WHMCS? The module is a thin wrapper around one JSON endpoint that any billing system can call.</p>
+        <div class="term term-flat">
+          <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">request</span></div>
+<pre class="term-body"><span class="c-hi">POST</span> https://app.mxglide.com/api/reseller/v1/
+<span class="c-blue">Content-Type:</span> application/json
+<span class="c-blue">X-Api-Key:</span>    mxk_…
+<span class="c-blue">X-Api-Secret:</span> mxs_…
+
+{ "action": "create", "email": "it@acme.example", "name": "Acme IT", "mailboxes": 25 }</pre>
+        </div>
+        <p>Every response is JSON with a <code>success</code> flag. Failures add an <code>error</code> code and a readable <code>message</code>, with a matching HTTP status.</p>
+        <div class="table-wrap">
+          <table class="table table-term">
+            <thead><tr><th>Action</th><th>Fields</th><th>Returns</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">ping</td><td class="text-muted">none</td><td>Reseller name and active account count. Use it to test credentials.</td></tr>
+              <tr><td class="mono">create</td><td class="mono">email, name, mailboxes, password?</td><td>The new account. Without a password the customer signs in by SSO only.</td></tr>
+              <tr><td class="mono">suspend</td><td class="mono">email</td><td>Confirmation.</td></tr>
+              <tr><td class="mono">unsuspend</td><td class="mono">email</td><td>Confirmation.</td></tr>
+              <tr><td class="mono">terminate</td><td class="mono">email</td><td>Confirmation.</td></tr>
+              <tr><td class="mono">changepackage</td><td class="mono">email, mailboxes</td><td>The updated allowance.</td></tr>
+              <tr><td class="mono">sso</td><td class="mono">email</td><td><code>login_url</code>, valid once for two minutes.</td></tr>
+              <tr><td class="mono">info</td><td class="mono">email</td><td>Status, allowance, mailboxes used and jobs running.</td></tr>
+              <tr><td class="mono">usage</td><td class="text-muted">none</td><td>Totals across all of your accounts.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Error codes</h3>
+        <div class="table-wrap">
+          <table class="table table-term">
+            <thead><tr><th>HTTP</th><th>error</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">401</td><td class="mono">unauthorized</td><td>Missing, wrong, disabled or expired credentials.</td></tr>
+              <tr><td class="mono">403</td><td class="mono">forbidden</td><td>Request came from an IP outside your allowlist.</td></tr>
+              <tr><td class="mono">404</td><td class="mono">not_found</td><td>No account with that email under your reseller.</td></tr>
+              <tr><td class="mono">409</td><td class="mono">exists</td><td>An account with that email already exists.</td></tr>
+              <tr><td class="mono">422</td><td class="mono">invalid_*</td><td>A field failed validation. The message says which.</td></tr>
+              <tr><td class="mono">429</td><td class="mono">rate_limited</td><td>Too many requests. Wait a minute and retry.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="keys">Protecting your keys</h2>
+        <ul>
+          <li>The API secret is shown once when it is issued. MXGlide stores only a hash of it, so a lost secret is replaced, not recovered.</li>
+          <li>Ask for an IP allowlist. With one in place, your keys only work from your billing server.</li>
+          <li>A reseller can only see and change accounts it created. One partner's keys cannot touch another partner's customers.</li>
+          <li>Keys can be rotated or disabled at any time without affecting your customers' data.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="mx-footer py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a href="./" aria-label="MXGlide home"><img src="assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy"></a>
+      <div class="d-flex flex-wrap gap-4">
+        <a href="./">Home</a>
+        <a href="security.html">Security</a>
+        <a href="https://www.thexyz.com/contact" rel="noopener">Contact</a>
+        <a href="https://app.mxglide.com/login">Log in</a>
+      </div>
+    </div>
+    <hr class="my-4">
+    <p class="mono fs-8 mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+  </div>
+</footer>
+
+<script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

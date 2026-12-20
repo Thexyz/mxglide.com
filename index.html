@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>MXGlide — Email migration without the downtime</title>
+  <meta name="description" content="MXGlide moves mailboxes between any IMAP server, Microsoft 365 and Google Workspace. Live progress, safe re-runs with no duplicates, and credentials that are encrypted and wiped when the job ends.">
+  <link rel="canonical" href="https://mxglide.com/">
+  <meta name="theme-color" content="#050910">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MXGlide">
+  <meta property="og:title" content="MXGlide — Email migration without the downtime">
+  <meta property="og:description" content="Move mailboxes between any IMAP server, Microsoft 365 and Google Workspace. Watch every folder sync live.">
+  <meta property="og:url" content="https://mxglide.com/">
+  <meta property="og:image" content="https://mxglide.com/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/mxglide.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg fixed-top mx-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="./" aria-label="MXGlide home">
+      <img src="assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#features">features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#how">how it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#security">security</a></li>
+        <li class="nav-item"><a class="nav-link" href="resellers.html">resellers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">faq</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-light btn-sm" href="resellers.html">Sell MXGlide</a>
+        <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ====================================================== HERO -->
+  <header class="hero mx-grid-bg">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <p class="hero-pill mono"><span class="hero-pill-dot"></span> IMAP &middot; Microsoft 365 &middot; Google Workspace</p>
+          <h1 class="hero-title">Move every mailbox.<br><span class="text-blue">Lose nothing.</span></h1>
+          <p class="hero-lead">
+            MXGlide copies mail and folders from the old server to the new one while people keep working.
+            Watch each folder sync live, re-run it before cutover to catch new mail, and never see a duplicate.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-primary btn-lg" href="https://app.mxglide.com/login">Start a migration <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-outline-light btn-lg" href="#how">See how it works</a>
+          </div>
+          <p class="hero-note mono">MXGlide is available through hosting providers and IT partners. <a href="resellers.html">Become one</a>.</p>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="term" role="img" aria-label="Animated example of a migration log: both servers connect, folders are mapped, and each folder is copied with a live progress bar.">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">migration &middot; anna@acme.example</span>
+              <span class="term-tag">example</span>
+            </div>
+            <pre class="term-body hero-term" id="heroTerm" aria-hidden="true"></pre>
+          </div>
+        </div>
+      </div>
+
+      <ul class="provider-row list-unstyled" aria-label="Works with">
+        <li class="label-mono">works with</li>
+        <li><i class="bi bi-microsoft" aria-hidden="true"></i> Microsoft 365</li>
+        <li><i class="bi bi-google" aria-hidden="true"></i> Gmail &amp; Workspace</li>
+        <li><i class="bi bi-envelope-at" aria-hidden="true"></i> Yahoo Mail</li>
+        <li><i class="bi bi-apple" aria-hidden="true"></i> iCloud Mail</li>
+        <li><i class="bi bi-lightning-charge" aria-hidden="true"></i> Fastmail</li>
+        <li><i class="bi bi-hdd-network" aria-hidden="true"></i> Any IMAP server</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ====================================================== FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">features</span>
+        <h2>Built for the part of a migration that usually goes wrong.</h2>
+        <p>Moving mail is easy until a connection drops at 80%, a folder lands under the wrong name, or the second pass doubles everything. MXGlide handles those for you.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="mx-card mx-card-hover">
+            <span class="mx-icon"><i class="bi bi-activity" aria-hidden="true"></i></span>
+            <h3>Live progress, real logs</h3>
+            <p class="text-muted">See which folder is syncing, how fast, and how much has moved. Open the full log in a terminal view whenever you want the detail.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="mx-card mx-card-hover">
+            <span class="mx-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+            <h3>Safe to run twice</h3>
+            <p class="text-muted">Every message is tracked, so a second pass only copies what is new. Run once early, then again at cutover to pick up the last few days of mail.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="mx-card mx-card-hover">
+            <span class="mx-icon"><i class="bi bi-folder-symlink" aria-hidden="true"></i></span>
+            <h3>Folders land where they belong</h3>
+            <p class="text-muted">Sent becomes Sent Items, Trash becomes Deleted Items, Gmail labels become folders. Provider quirks are mapped automatically in both directions.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="mx-card mx-card-hover">
+            <span class="mx-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+            <h3>Microsoft sign-in, no passwords</h3>
+            <p class="text-muted">Connect Microsoft 365 with the official Microsoft sign-in. MXGlide receives a mail-only token and never sees the account password.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="mx-card mx-card-hover">
+            <span class="mx-icon"><i class="bi bi-collection" aria-hidden="true"></i></span>
+            <h3>One mailbox or the whole office</h3>
+            <p class="text-muted">Paste a list of mailboxes and queue them together. Jobs run side by side and each one reports its own progress.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="mx-card mx-card-hover">
+            <span class="mx-icon"><i class="bi bi-life-preserver" aria-hidden="true"></i></span>
+            <h3>Recovers on its own</h3>
+            <p class="text-muted">Dropped connection or a server that rate-limits? The job retries automatically and carries on from where it stopped. A gentle mode is there for strict servers.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== HOW -->
+  <section class="section section-alt" id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">how it works</span>
+        <h2>Three steps. No software to install.</h2>
+      </div>
+
+      <div class="row g-4 steps">
+        <div class="col-lg-4">
+          <div class="step">
+            <span class="step-num mono">01</span>
+            <h3>Get access from your provider</h3>
+            <p class="text-muted">Your hosting company or IT partner adds MXGlide to your account. Click <strong>Open MXGlide</strong> in their client area and you are signed in. No new password.</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="step">
+            <span class="step-num mono">02</span>
+            <h3>Point it at both mailboxes</h3>
+            <p class="text-muted">Choose where the mail is now and where it is going. Pick a provider from the list or enter any IMAP server. Try a test run first if you want to see what would move.</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="step">
+            <span class="step-num mono">03</span>
+            <h3>Watch it glide across</h3>
+            <p class="text-muted">The copy runs on our servers, so you can close the tab. Come back to check progress, then run it once more right before you switch your MX records.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="term term-flat mt-5">
+        <div class="term-bar">
+          <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="term-title">cutover checklist</span>
+        </div>
+<pre class="term-body"><span class="c-dim"># a typical zero-downtime move</span>
+<span class="c-blue">1</span>  first pass     <span class="c-dim">→</span> copy everything while the old server stays live
+<span class="c-blue">2</span>  switch MX      <span class="c-dim">→</span> new mail starts arriving at the new server
+<span class="c-blue">3</span>  second pass    <span class="c-dim">→</span> MXGlide copies only what arrived since pass one
+<span class="c-ok">✓</span>  done           <span class="c-dim">→</span> nothing lost, nothing doubled</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== SECURITY -->
+  <section class="section" id="security">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5">
+          <span class="kicker">security</span>
+          <h2>You are handing us mailbox credentials. We treat them that way.</h2>
+          <p class="text-muted">A migration tool needs access to mail, so the safest design is one that holds that access for as short a time as possible and keeps nothing it does not need.</p>
+          <a class="btn btn-outline-light mt-2" href="security.html">Read how data is handled <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+        </div>
+        <div class="col-lg-7">
+          <ul class="sec-list list-unstyled">
+            <li>
+              <i class="bi bi-key" aria-hidden="true"></i>
+              <div><h3>Encrypted, then erased</h3><p>Mailbox passwords are encrypted with AES-256-GCM while a job is queued or running, and deleted as soon as it finishes or is cancelled.</p></div>
+            </li>
+            <li>
+              <i class="bi bi-lock" aria-hidden="true"></i>
+              <div><h3>TLS on every connection</h3><p>MXGlide only connects to mail servers over encrypted IMAP. Unencrypted connections are refused.</p></div>
+            </li>
+            <li>
+              <i class="bi bi-eye-slash" aria-hidden="true"></i>
+              <div><h3>Mail is copied, not kept</h3><p>Messages stream from the source server to the destination. MXGlide does not store message content.</p></div>
+            </li>
+            <li>
+              <i class="bi bi-credit-card-2-front" aria-hidden="true"></i>
+              <div><h3>No card details, ever</h3><p>Billing is handled entirely by your provider. MXGlide has no checkout and holds no payment data.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== RESELLERS -->
+  <section class="section section-alt" id="resellers">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6 order-lg-2">
+          <span class="kicker">for hosts &amp; msps</span>
+          <h2>Sell migrations from your own store.</h2>
+          <p class="text-muted">MXGlide is sold only through partners. Add it to WHMCS as a product, set your own price, and let the module do the provisioning. Your customers get one-click sign-in from your client area.</p>
+          <ul class="tick-list list-unstyled mono">
+            <li>WHMCS provisioning module included</li>
+            <li>Create, suspend, unsuspend and terminate automatically</li>
+            <li>Single sign-on from your client area</li>
+            <li>Simple JSON API for any other billing system</li>
+          </ul>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-primary" href="resellers.html">Reseller guide</a>
+            <a class="btn btn-outline-light" href="https://www.thexyz.com/contact" rel="noopener">Request API credentials</a>
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <div class="term term-flat">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">POST /api/reseller/v1/</span>
+            </div>
+<pre class="term-body"><span class="c-dim"># provision a customer with 25 mailboxes</span>
+{
+  <span class="c-blue">"action"</span>:    <span class="c-hi">"create"</span>,
+  <span class="c-blue">"email"</span>:     "it@acme.example",
+  <span class="c-blue">"name"</span>:      "Acme IT",
+  <span class="c-blue">"mailboxes"</span>: 25
+}
+
+<span class="c-ok">200</span> { "success": true, "mailboxes": 25 }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== FAQ -->
+  <section class="section" id="faq">
+    <div class="container maxw-760">
+      <div class="section-head">
+        <span class="kicker">faq</span>
+        <h2>Questions people ask first.</h2>
+      </div>
+
+      <div class="accordion" id="faqAcc">
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1" aria-expanded="true" aria-controls="f1">How do I get MXGlide?</button></h3>
+          <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc"><div class="accordion-body">Through a hosting provider or IT partner that offers it. MXGlide does not sell directly or take payments. If your provider does not offer it yet, point them to the <a href="resellers.html">reseller guide</a>.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2" aria-expanded="false" aria-controls="f2">Can people keep using their email during the migration?</button></h3>
+          <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Yes. MXGlide reads from the old mailbox and writes to the new one without changing or removing anything at the source. Mail that arrives during the copy is picked up by the next pass.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3" aria-expanded="false" aria-controls="f3">Will running it again create duplicates?</button></h3>
+          <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">No. Messages already copied are recognised and skipped, so a re-run only transfers what is new. That is what makes the two-pass cutover work.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4" aria-expanded="false" aria-controls="f4">Does it move calendars and contacts?</button></h3>
+          <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Not today. MXGlide moves email and the folder structure using IMAP. Calendars, contacts and rules are separate systems and need to be exported and imported with your mail provider's own tools.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5" aria-expanded="false" aria-controls="f5">What do I need for Gmail or Microsoft 365?</button></h3>
+          <div id="f5" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">For Microsoft 365, use the <strong>Sign in with Microsoft</strong> button, since Microsoft no longer accepts passwords over IMAP. For Gmail and Google Workspace, turn on IMAP and create an app password for the mailbox, then use that instead of the normal password.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f6" aria-expanded="false" aria-controls="f6">What happens to my passwords afterwards?</button></h3>
+          <div id="f6" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">They are deleted when the job completes, fails for the last time, or is cancelled. To run the same mailbox again later you enter the password again. Details are on the <a href="security.html">security page</a>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== CTA -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="cta mx-grid-bg">
+        <h2>Ready when your MX records are.</h2>
+        <p class="text-muted mb-4">Already have access through your provider? Sign in and queue your first mailbox.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a class="btn btn-primary btn-lg" href="https://app.mxglide.com/login">Log in to MXGlide</a>
+          <a class="btn btn-outline-light btn-lg" href="resellers.html">Offer it to your customers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mx-footer py-5">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-md-5">
+        <img src="assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy">
+        <p class="mt-3 mb-0">Email migration for hosting providers and the people they look after.</p>
+      </div>
+      <div class="col-6 col-md-3 offset-md-1">
+        <p class="label-mono mb-2">product</p>
+        <ul class="list-unstyled d-grid gap-1 mb-0">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="https://app.mxglide.com/login">Log in</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="label-mono mb-2">partners</p>
+        <ul class="list-unstyled d-grid gap-1 mb-0">
+          <li><a href="resellers.html">Reseller guide</a></li>
+          <li><a href="resellers.html#whmcs">WHMCS module</a></li>
+          <li><a href="resellers.html#api">API reference</a></li>
+          <li><a href="https://www.thexyz.com/contact" rel="noopener">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="my-4">
+    <p class="mono fs-8 mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+  </div>
+</footer>
+
+<script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
