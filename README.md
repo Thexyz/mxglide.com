@@ -8,11 +8,14 @@ file, commit, push, and the live site updates within a minute or so.
 index.html        home page
 resellers.html    reseller guide: WHMCS setup and API reference
 security.html     what is stored and how it is protected
+privacy.html      privacy policy
+terms.html        terms of service
 404.html          not-found page
 assets/
   css/mxglide.css   the terminal theme, shared with the app
   css/site.css      layout for these pages
   js/site.js        nav, hero terminal animation
+  js/theme.js       dark / light switch, shared with the app
   vendor/           Bootstrap 5.3 and Bootstrap Icons, self-hosted
   fonts/            JetBrains Mono
   img/              logo, favicon, social image
@@ -36,8 +39,15 @@ then open <http://localhost:4173>.
   in a stylesheet and behaviour in `site.js`.
 - **No third-party requests.** Fonts, CSS and icons are all self-hosted;
   nothing loads from a CDN and there is no tracking.
-- `assets/css/mxglide.css` is shared with the app at app.mxglide.com. Change
-  it in both places so the two stay visually identical.
+- `assets/css/mxglide.css` and `assets/js/theme.js` are shared with the app at
+  app.mxglide.com. Change them in both places so the two stay identical.
+- **Two themes.** Dark is the default; the sun/moon button switches to the
+  light blue theme and remembers it in the browser. Colours that differ
+  between themes are `--mx-*` variables at the top of `mxglide.css`: use those
+  instead of hard-coded colours, and give logos and icons that exist per theme
+  the classes `on-dark` / `on-light`.
+- The privacy policy and terms describe what the app actually does. If the
+  app's data handling changes, update them and their "Last updated" date.
 - "Log in" links go to `https://app.mxglide.com/login`.
 
 ## DNS for GitHub Pages

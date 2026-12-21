@@ -17,6 +17,7 @@
   <meta property="og:image" content="https://mxglide.com/assets/img/og.png">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="assets/css/mxglide.css">
@@ -28,7 +29,7 @@
 <nav class="navbar navbar-expand-lg fixed-top mx-nav" aria-label="Main">
   <div class="container">
     <a class="navbar-brand" href="./" aria-label="MXGlide home">
-      <img src="assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide">
+      <img class="on-dark" src="assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide"><img class="on-light" src="assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide">
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -41,8 +42,9 @@
         <li class="nav-item"><a class="nav-link active" aria-current="page" href="resellers.html">resellers</a></li>
         <li class="nav-item"><a class="nav-link" href="./#faq">faq</a></li>
       </ul>
-      <div class="d-flex gap-2">
-        <a class="btn btn-outline-light btn-sm" href="https://www.thexyz.com/contact" rel="noopener">Get credentials</a>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode"><i class="bi bi-sun-fill on-dark" aria-hidden="true"></i><i class="bi bi-moon-stars-fill on-light" aria-hidden="true"></i></button>
+        <a class="btn btn-outline-light btn-sm" href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Get credentials</a>
         <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
       </div>
     </div>
@@ -57,7 +59,7 @@
       <p>MXGlide takes no payments and has no public sign-up. Every account is created by a partner. You set the price and bill your customer; the module provisions the account and signs them in.</p>
       <div class="d-flex flex-wrap gap-3 mt-4">
         <a class="btn btn-primary" href="downloads/mxglide-whmcs.zip" download>Download WHMCS module <i class="bi bi-download" aria-hidden="true"></i></a>
-        <a class="btn btn-outline-light" href="https://www.thexyz.com/contact" rel="noopener">Request API credentials</a>
+        <a class="btn btn-outline-light" href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Request API credentials</a>
       </div>
     </div>
   </header>
@@ -183,16 +185,19 @@
 <footer class="mx-footer py-5">
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <a href="./" aria-label="MXGlide home"><img src="assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy"></a>
+      <a href="./" aria-label="MXGlide home"><img class="on-dark" src="assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy"><img class="on-light" src="assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide" loading="lazy"></a>
       <div class="d-flex flex-wrap gap-4">
         <a href="./">Home</a>
         <a href="security.html">Security</a>
-        <a href="https://www.thexyz.com/contact" rel="noopener">Contact</a>
+        <a href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Contact</a>
         <a href="https://app.mxglide.com/login">Log in</a>
       </div>
     </div>
     <hr class="my-4">
-    <p class="mono fs-8 mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+    <div class="d-flex flex-wrap justify-content-between gap-2 mono fs-8">
+      <p class="mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+      <p class="mb-0"><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="security.html">Security</a></p>
+    </div>
   </div>
 </footer>
 

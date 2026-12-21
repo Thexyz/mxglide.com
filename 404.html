@@ -7,7 +7,9 @@
   <meta name="robots" content="noindex">
   <title>404 — MXGlide</title>
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <script src="/assets/js/theme.js"></script>
   <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="/assets/css/mxglide.css">
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
@@ -15,9 +17,12 @@
 <nav class="navbar fixed-top mx-nav" aria-label="Main">
   <div class="container">
     <a class="navbar-brand" href="/" aria-label="MXGlide home">
-      <img src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide">
+      <img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide">
     </a>
-    <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in</a>
+    <div class="d-flex align-items-center gap-2">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode"><i class="bi bi-sun-fill on-dark" aria-hidden="true"></i><i class="bi bi-moon-stars-fill on-light" aria-hidden="true"></i></button>
+      <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in</a>
+    </div>
   </div>
 </nav>
 <main class="notfound mx-grid-bg">

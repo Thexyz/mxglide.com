@@ -14,7 +14,7 @@ body { padding-top: 64px; }
 .hero-pill {
   display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.5rem;
   padding: .35rem .8rem; border: 1px solid var(--mx-line-hi); border-radius: 100px;
-  font-size: .72rem; color: var(--mx-muted); background: rgba(10, 19, 34, .7);
+  font-size: .72rem; color: var(--mx-muted); background: var(--mx-pill-bg);
 }
 .hero-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mx-blue-hi); box-shadow: 0 0 0 4px rgba(0, 93, 254, .25); }
 .hero-title { font-size: clamp(2.3rem, 5.6vw, 3.9rem); line-height: 1.04; letter-spacing: -.04em; margin-bottom: 1.4rem; }
@@ -65,7 +65,7 @@ body { padding-top: 64px; }
 .doc h2 { font-size: 1.45rem; margin: 3rem 0 1rem; padding-top: .5rem; }
 .doc h2:first-child { margin-top: 0; }
 .doc h3 { font-size: 1.02rem; margin: 2rem 0 .7rem; }
-.doc p, .doc li { color: #c3cfe3; line-height: 1.75; }
+.doc p, .doc li { color: var(--mx-doc-text); line-height: 1.75; }
 .doc ol, .doc ul { padding-left: 1.25rem; }
 .doc li { margin-bottom: .4rem; }
 .doc .table-wrap { border: 1px solid var(--mx-line); border-radius: 8px; overflow-x: auto; margin: 1.25rem 0; }
@@ -75,7 +75,7 @@ body { padding-top: 64px; }
 .doc code { overflow-wrap: anywhere; }
 .toc { position: sticky; top: 92px; border-left: 1px solid var(--mx-line); padding-left: 1.1rem; }
 .toc a { display: block; padding: .3rem 0; font-family: var(--mx-mono); font-size: .8rem; color: var(--mx-muted); text-decoration: none; }
-.toc a:hover { color: #fff; }
+.toc a:hover { color: var(--mx-strong); }
 .toc a::before { content: "# "; color: var(--mx-dim); }
 
 /* 404 */
