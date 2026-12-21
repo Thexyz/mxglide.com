@@ -41,8 +41,8 @@ then open <http://localhost:4173>.
   nothing loads from a CDN and there is no tracking.
 - `assets/css/mxglide.css` and `assets/js/theme.js` are shared with the app at
   app.mxglide.com. Change them in both places so the two stay identical.
-- **Two themes.** Dark is the default; the sun/moon button switches to the
-  light blue theme and remembers it in the browser. Colours that differ
+- **Two themes.** Light blue is the default; the sun/moon button switches to
+  the dark theme and remembers it in the browser. Colours that differ
   between themes are `--mx-*` variables at the top of `mxglide.css`: use those
   instead of hard-coded colours, and give logos and icons that exist per theme
   the classes `on-dark` / `on-light`.

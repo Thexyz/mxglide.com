@@ -2,7 +2,7 @@
 
    Loaded in <head> without defer so the saved choice is applied before the
    page paints. The choice lives in this browser's localStorage only; it is
-   never sent to a server. Dark is the default. */
+   never sent to a server. Light is the default. */
 (function () {
   'use strict';
 
@@ -28,13 +28,13 @@
     });
   }
 
-  apply(saved() || 'dark');
+  apply(saved() || 'light');
 
   function ready() {
-    apply(root.getAttribute('data-bs-theme') === 'light' ? 'light' : 'dark');
+    apply(root.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var next = root.getAttribute('data-bs-theme') === 'light' ? 'dark' : 'light';
+        var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
         try { window.localStorage.setItem(KEY, next); } catch (e) { /* private mode: lasts for this page only */ }
         apply(next);
       });

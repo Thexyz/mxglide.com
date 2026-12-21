@@ -1,6 +1,7 @@
 /* ==========================================================================
    MXGlide — terminal theme (shared by mxglide.com and app.mxglide.com)
-   Loaded after bootstrap.min.css. Brand: navy #091F3A + blue #005DFE on black.
+   Loaded after bootstrap.min.css. Brand: navy #091F3A + blue #005DFE, in a
+   light blue theme (default) and a black one.
    No inline styles anywhere — both sites ship a CSP with style-src 'self'.
    ========================================================================== */
 
@@ -82,8 +83,9 @@
   --bs-danger: var(--mx-err);
 }
 
-/* Light theme: the same layout on a pale blue page, with white panels and
-   navy text. Chosen with the toggle in the nav; js/theme.js sets the attribute. */
+/* Light theme (the default): the same layout on a pale blue page, with white
+   panels and navy text. The toggle in the nav switches to dark; js/theme.js
+   sets the attribute. */
 [data-bs-theme="light"] {
   --mx-black: #ffffff;
   --mx-bg: #eef5ff;
