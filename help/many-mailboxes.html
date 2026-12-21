@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Moving many mailboxes at once — MXGlide</title>
+  <meta name="description" content="How to queue a batch of mailboxes in MXGlide from one list: the line format, examples for Microsoft 365, passwords with commas, limits, and running the batch again at cutover.">
+  <link rel="canonical" href="https://mxglide.com/help/many-mailboxes.html">
+  <meta name="theme-color" content="#eef5ff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MXGlide">
+  <meta property="og:title" content="Moving many mailboxes at once">
+  <meta property="og:description" content="How to queue a batch of mailboxes in MXGlide from one list: the line format, examples for Microsoft 365, passwords with commas, limits, and running the batch again at cutover.">
+  <meta property="og:url" content="https://mxglide.com/help/many-mailboxes.html">
+  <meta property="og:image" content="https://mxglide.com/assets/img/og.png">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/mxglide.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg fixed-top mx-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="/" aria-label="MXGlide home">
+      <img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/#features">features</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#how">how it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security.html">security</a></li>
+        <li class="nav-item"><a class="nav-link" href="/resellers.html">resellers</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="true" href="/help/">help</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><i class="bi bi-sun-fill on-dark" aria-hidden="true"></i><i class="bi bi-moon-stars-fill on-light" aria-hidden="true"></i></button>
+        <a class="btn btn-outline-light btn-sm" href="/resellers.html">Sell MXGlide</a>
+        <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="page-head mx-grid-bg">
+    <div class="container">
+      <p class="crumbs"><a href="/help/">help</a> <i aria-hidden="true">/</i> <span>many mailboxes</span></p>
+      <h1>Moving many mailboxes at once.</h1>
+      <p>When every mailbox is moving between the same two providers, set the providers once and paste a list. MXGlide checks every line, queues them all, and works through the queue.</p>
+      <div class="page-meta"><span class="chip">up to 200 mailboxes per list</span></div>
+    </div>
+  </header>
+
+  <div class="container doc">
+    <div class="row g-5">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="toc" aria-label="On this page">
+          <p class="label-mono mb-2">on this page</p>
+          <a href="#when">When to use it</a>
+          <a href="#steps">Step by step</a>
+          <a href="#format">Format rules</a>
+          <a href="#checks">What MXGlide checks</a>
+          <a href="#queue">How the queue runs</a>
+          <a href="#again">Running it again</a>
+          <a class="toc-back" href="/help/">All guides</a>
+        </nav>
+      </aside>
+
+      <div class="col-lg-9">
+        <h2 id="when">When to use a list</h2>
+        <p>A list works when all the mailboxes share the same old server and the same new server. That is the usual case for an office changing provider. If some mailboxes come from somewhere else, queue those as a second list.</p>
+
+        <h2 id="steps">Step by step</h2>
+        <ol class="guide-steps">
+          <li>
+            <h3>Switch to &ldquo;many mailboxes&rdquo;</h3>
+            <p>Click <span class="ui">New migration</span>, then <span class="ui">many mailboxes</span> at the top. The mailbox and password boxes are replaced by one large text box.</p>
+          </li>
+          <li>
+            <h3>Set both providers</h3>
+            <p>Choose the <span class="ui">provider</span> on each side, and for <span class="ui">Other IMAP server</span> enter the server name and port. These apply to every line in the list. For a Microsoft 365 side, also choose the <span class="ui">microsoft account</span> that will open the mailboxes: see <a href="/help/microsoft-365.html#admin">one admin account for every mailbox</a>.</p>
+          </li>
+          <li>
+            <h3>Paste the list</h3>
+            <p>One mailbox per line, four values separated by commas:</p>
+<div class="term term-flat code-block">
+  <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">format</span><button class="copy-btn" type="button" data-copy hidden>copy</button></div>
+  <pre class="term-body" tabindex="0">old mailbox, old password, new mailbox, new password</pre>
+</div>
+            <p>For example:</p>
+<div class="term term-flat code-block">
+  <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">example</span><button class="copy-btn" type="button" data-copy hidden>copy</button></div>
+  <pre class="term-body" tabindex="0">anna@oldhost.example, old-password-1, anna@newhost.example, new-password-1
+ben@oldhost.example, old-password-2, ben@newhost.example, new-password-2
+cara@oldhost.example, old-password-3, cara@newhost.example, new-password-3</pre>
+</div>
+          </li>
+          <li>
+            <h3>Test the list first</h3>
+            <p>Tick <span class="ui">Test run</span> and click <span class="ui">Queue all migrations</span>. Each line signs in to both mailboxes and lists what would be copied. Any line with a wrong password ends as <span class="chip chip-err">failed</span> before anything has been copied, so you can correct it.</p>
+          </li>
+          <li>
+            <h3>Queue it for real</h3>
+            <p>Paste the list again with <span class="ui">Test run</span> unticked. The <span class="ui">migrations</span> page shows every mailbox with its own progress bar.</p>
+          </li>
+        </ol>
+
+        <h2 id="format">Format rules</h2>
+        <ul>
+          <li><strong>Spaces</strong> around commas are ignored.</li>
+          <li><strong>A password containing a comma</strong> must be wrapped in double quotes: <code>"pass,word"</code>. A double quote inside a quoted password is written twice: <code>"pass""word"</code>.</li>
+          <li><strong>Lines starting with <code>#</code></strong> and blank lines are skipped, so you can keep notes in the list.</li>
+          <li><strong>Microsoft 365 sides have no password.</strong> Leave that value empty. If Microsoft 365 is the destination, you can leave off the fourth value altogether.</li>
+          <li><strong>No header row.</strong> The first line is treated as a mailbox.</li>
+        </ul>
+<div class="term term-flat code-block">
+  <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">microsoft 365 as the destination</span><button class="copy-btn" type="button" data-copy hidden>copy</button></div>
+  <pre class="term-body" tabindex="0">anna@oldhost.example, old-password-1, anna@yourdomain.com
+ben@oldhost.example, old-password-2, ben@yourdomain.com</pre>
+</div>
+<div class="term term-flat code-block">
+  <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">microsoft 365 as the source</span><button class="copy-btn" type="button" data-copy hidden>copy</button></div>
+  <pre class="term-body" tabindex="0">anna@yourdomain.com, , anna@newhost.example, new-password-1
+ben@yourdomain.com, , ben@newhost.example, new-password-2</pre>
+</div>
+        <div class="callout">
+          <i class="bi bi-table" aria-hidden="true"></i>
+          <div><p><strong>Building the list in a spreadsheet?</strong> Put the four values in four columns and save as CSV, then open the file in a text editor and copy its contents. Spreadsheets add the quotes for you.</p></div>
+        </div>
+
+        <h2 id="checks">What MXGlide checks before queueing</h2>
+        <p>Every line is checked before any migration is queued. If one line is incomplete, nothing is queued and the message names the line, so a typo on line 40 does not leave 39 migrations already running.</p>
+        <p>Two things are checked as each migration is queued, and only skip that line:</p>
+        <ul>
+          <li>A pair that is <strong>already queued or running</strong> is skipped.</li>
+          <li>A new pair is skipped once your <strong>mailbox allowance</strong> is used up. Ask your provider to add mailboxes, then paste the remaining lines again.</li>
+        </ul>
+        <p>A yellow notice at the top of the <span class="ui">migrations</span> page says how many were not queued and why.</p>
+
+        <h2 id="queue">How the queue runs</h2>
+        <p>A few migrations run at the same time and the rest wait as <span class="chip">queued</span>. As each one finishes, the next starts. You do not need to keep the page open. Running a few at a time is deliberate: mail servers slow down or block a single customer who opens many connections at once.</p>
+        <p>If the old or new server is strict about speed, tick <span class="ui">Gentle mode</span> for the whole list.</p>
+
+        <h2 id="again">Running the list again at cutover</h2>
+        <p>Keep the list somewhere safe until the move is finished, such as a password manager. After you switch your MX records, paste it again and queue it. Each mailbox copies only the mail that arrived since its last run, and running a pair again does not use more of your allowance.</p>
+        <p>MXGlide cannot re-run a list for you without the passwords, because it erases them when each migration ends.</p>
+        <h2 id="next" class="guide-next-title">Read next</h2>
+        <div class="row g-3 guide-next">
+          <div class="col-md-6">
+            <a class="mx-card mx-card-hover guide-card" href="/help/cutover.html">
+              <span class="mx-icon"><i class="bi bi-signpost-split" aria-hidden="true"></i></span>
+              <h3>Switching over without downtime</h3>
+              <p>The order to do things in: first pass, MX records, second pass, then the old mailbox.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div class="col-md-6">
+            <a class="mx-card mx-card-hover guide-card" href="/help/microsoft-365.html">
+              <span class="mx-icon"><i class="bi bi-microsoft" aria-hidden="true"></i></span>
+              <h3>Microsoft 365 and Outlook.com</h3>
+              <p>What to set up in Microsoft 365 first: IMAP, app approval, and mailbox access for an admin account.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </div>
+        <div class="help-contact">
+          <div>
+            <h2>Still stuck?</h2>
+            <p>Your provider is the quickest route, since they can see your account. You can also open a ticket with us. Include the migration's ID (the code in its web address) and the last few lines of its log. Never send a password.</p>
+          </div>
+          <a class="btn btn-outline-light" href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Open a ticket</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="mx-footer py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a href="/" aria-label="MXGlide home"><img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide" loading="lazy"></a>
+      <div class="d-flex flex-wrap gap-4">
+        <a href="/">Home</a>
+        <a href="/help/">Help</a>
+        <a href="/resellers.html">Resellers</a>
+        <a href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Contact</a>
+        <a href="https://app.mxglide.com/login">Log in</a>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mono fs-8">
+      <p class="mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+      <p class="mb-0"><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/security.html">Security</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

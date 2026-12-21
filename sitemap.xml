@@ -3,6 +3,14 @@
   <url><loc>https://mxglide.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://mxglide.com/resellers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mxglide.com/security.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mxglide.com/help/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mxglide.com/help/first-migration.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mxglide.com/help/cutover.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mxglide.com/help/many-mailboxes.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mxglide.com/help/microsoft-365.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mxglide.com/help/google.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mxglide.com/help/other-providers.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mxglide.com/help/troubleshooting.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mxglide.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://mxglide.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

@@ -11,10 +11,11 @@ security.html     what is stored and how it is protected
 privacy.html      privacy policy
 terms.html        terms of service
 404.html          not-found page
+help/             help centre: index.html plus one page per guide
 assets/
   css/mxglide.css   the terminal theme, shared with the app
   css/site.css      layout for these pages
-  js/site.js        nav, hero terminal animation
+  js/site.js        nav, hero terminal animation, copy buttons on code blocks
   js/theme.js       dark / light switch, shared with the app
   vendor/           Bootstrap 5.3 and Bootstrap Icons, self-hosted
   fonts/            JetBrains Mono
@@ -57,3 +58,22 @@ Apex `mxglide.com`: `A` records to `185.199.108.153`, `185.199.109.153`,
 records). `www`: `CNAME` to `thexyz.github.io`. On Cloudflare, set these to
 "DNS only" at least until GitHub has issued the certificate, then turn on
 **Enforce HTTPS** in the repository's Pages settings.
+
+## Help guides
+
+The pages in `help/` are plain HTML like the rest of the site. They use
+root-relative addresses (`/assets/...`, `/help/...`) because they sit one
+folder down. To add a guide: copy an existing one, change the `<title>`,
+description, canonical address, heading and body, then add a card for it in
+`help/index.html` and a line in `sitemap.xml`.
+
+The guides describe what the app does and what its screens are called. When a
+button label, an error message or a provider's setup changes in the app,
+change the matching guide. The app links to these pages by address (provider
+setup guides from the new-migration form, `/help/` from its footer), so keep
+the file names and the `id` of each section stable.
+
+Building blocks, all in `assets/css/site.css`: `ol.guide-steps` (numbered
+steps), `.callout` / `.callout-warn` / `.callout-ok`, `span.ui` (a button or
+field name as shown on screen), `dl.terms`, `.err-msg`, and `.term.code-block`
+with a `data-copy` button for commands.

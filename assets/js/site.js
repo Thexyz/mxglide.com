@@ -18,6 +18,30 @@
     });
   }
 
+  // Copy buttons on code blocks (help guides). Shown only where copying works.
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      var block = btn.closest('.term');
+      var pre = block && block.querySelector('pre');
+      if (!pre) return;
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(pre.textContent).then(function () {
+          btn.textContent = 'copied';
+          setTimeout(function () { btn.textContent = 'copy'; }, 1600);
+        }).catch(function () {
+          // The browser refused: select the text so Ctrl+C / Cmd+C copies it.
+          var range = document.createRange();
+          range.selectNodeContents(pre);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          btn.textContent = 'selected';
+        });
+      });
+    });
+  }
+
   // ---------------------------------------------------------------- hero terminal
   var term = document.getElementById('heroTerm');
   if (!term) return;

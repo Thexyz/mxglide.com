@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Switching over without downtime — MXGlide</title>
+  <meta name="description" content="The order of steps for moving email to a new provider with no lost mail: a first MXGlide pass, changing MX records, a second pass, and when to close the old mailbox.">
+  <link rel="canonical" href="https://mxglide.com/help/cutover.html">
+  <meta name="theme-color" content="#eef5ff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MXGlide">
+  <meta property="og:title" content="Switching over without downtime">
+  <meta property="og:description" content="The order of steps for moving email to a new provider with no lost mail: a first MXGlide pass, changing MX records, a second pass, and when to close the old mailbox.">
+  <meta property="og:url" content="https://mxglide.com/help/cutover.html">
+  <meta property="og:image" content="https://mxglide.com/assets/img/og.png">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/mxglide.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg fixed-top mx-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="/" aria-label="MXGlide home">
+      <img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/#features">features</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#how">how it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security.html">security</a></li>
+        <li class="nav-item"><a class="nav-link" href="/resellers.html">resellers</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="true" href="/help/">help</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><i class="bi bi-sun-fill on-dark" aria-hidden="true"></i><i class="bi bi-moon-stars-fill on-light" aria-hidden="true"></i></button>
+        <a class="btn btn-outline-light btn-sm" href="/resellers.html">Sell MXGlide</a>
+        <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="page-head mx-grid-bg">
+    <div class="container">
+      <p class="crumbs"><a href="/help/">help</a> <i aria-hidden="true">/</i> <span>switching over</span></p>
+      <h1>Switching over without downtime.</h1>
+      <p>Copy everything while the old server is still live, point your domain at the new one, then copy the few messages that arrived in between. Nobody loses a day of email.</p>
+      <div class="page-meta"><span class="chip">any provider</span><span class="chip">spread over a few days</span></div>
+    </div>
+  </header>
+
+  <div class="container doc">
+    <div class="row g-5">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="toc" aria-label="On this page">
+          <p class="label-mono mb-2">on this page</p>
+          <a href="#idea">How it works</a>
+          <a href="#steps">Step by step</a>
+          <a href="#between">Changes between passes</a>
+          <a href="#dns">DNS records</a>
+          <a class="toc-back" href="/help/">All guides</a>
+        </nav>
+      </aside>
+
+      <div class="col-lg-9">
+        <h2 id="idea">How it works</h2>
+        <p>Your domain&rsquo;s <strong>MX records</strong> tell the rest of the world which server receives your mail. While they point at the old provider, new mail keeps arriving there. So the move happens in three parts:</p>
+        <div class="term term-flat">
+          <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">cutover plan</span></div>
+          <pre class="term-body"><span class="c-blue">1</span>  first pass   <span class="c-dim">→</span> copy everything while the old server stays live
+<span class="c-blue">2</span>  switch MX    <span class="c-dim">→</span> new mail starts arriving at the new server
+<span class="c-blue">3</span>  second pass  <span class="c-dim">→</span> copy only what arrived since pass one
+<span class="c-ok">✓</span>  done         <span class="c-dim">→</span> nothing lost, nothing doubled</pre>
+        </div>
+        <p>The first pass is the long one. The second usually takes minutes, because MXGlide remembers what it has already copied.</p>
+
+        <h2 id="steps">Step by step</h2>
+        <ol class="guide-steps">
+          <li>
+            <h3>Create the new mailboxes</h3>
+            <p>Set up every mailbox at the new provider, with the addresses people will use. If the new provider asks you to verify the domain, do that now. Verifying does not move any mail.</p>
+          </li>
+          <li>
+            <h3>Shorten the DNS timer, a day or two ahead</h3>
+            <p>At the company that hosts your DNS, find the MX records and lower their <strong>TTL</strong> to 300 seconds (5 minutes). The TTL is how long other servers remember the old answer. Lowering it early means the switch takes effect in minutes instead of hours.</p>
+          </li>
+          <li>
+            <h3>Run the first pass</h3>
+            <p>Start a migration for each mailbox: see <a href="/help/first-migration.html">Your first migration</a> or <a href="/help/many-mailboxes.html">Moving many mailboxes at once</a>. People keep using the old mailbox as normal while it runs.</p>
+          </li>
+          <li>
+            <h3>Check the new mailboxes</h3>
+            <p>Sign in to a few of them in webmail. Look for the folders you expect, and open some old and some recent messages.</p>
+          </li>
+          <li>
+            <h3>Switch the MX records</h3>
+            <p>Replace the old MX records with the ones your new provider gives you. While you are there, update the other mail records they list, usually <strong>SPF</strong>, <strong>DKIM</strong> and <strong>autodiscover</strong>. Use the exact values from the new provider&rsquo;s setup page.</p>
+            <p>Pick a quiet time. An evening or a weekend means fewer messages arrive mid-switch.</p>
+          </li>
+          <li>
+            <h3>Wait for the switch to spread</h3>
+            <p>For a while, some senders will still deliver to the old server. With a 300-second TTL, allow about an hour to be safe. If you did not lower the TTL beforehand, allow as long as the old TTL was, which can be a day.</p>
+          </li>
+          <li>
+            <h3>Run the second pass</h3>
+            <p>Open each migration and click <span class="ui">Run again</span>, or paste the same list again for a batch. Passwords have to be entered again, because MXGlide erases them when a run ends. Only mail that arrived since the first pass is copied.</p>
+          </li>
+          <li>
+            <h3>Move everyone&rsquo;s mail apps</h3>
+            <p>Set up phones and computers with the new provider&rsquo;s settings. People can also use the new webmail straight away.</p>
+          </li>
+          <li>
+            <h3>Run one last pass, then close the old mailboxes</h3>
+            <p>A day or two later, run each migration once more to catch any stragglers. When the new mailboxes look complete, the old ones can be closed. There is no hurry: keeping them for a couple of weeks costs little and gives you a fallback.</p>
+          </li>
+        </ol>
+
+        <h2 id="between">What happens to changes made between passes</h2>
+        <p>MXGlide only ever adds mail to the new mailbox. That keeps a second pass safe, and it has two side effects worth knowing about:</p>
+        <ul>
+          <li>A message <strong>deleted</strong> from the old mailbox after the first pass stays in the new one.</li>
+          <li>A message <strong>moved</strong> to another folder in the old mailbox after the first pass ends up in both folders in the new one.</li>
+        </ul>
+        <p>If a tidy result matters, ask people to hold off reorganising their old mailbox between the first pass and the switch.</p>
+
+        <div class="callout callout-warn">
+          <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+          <div><p><strong>Do not close the old mailbox until you have run a pass after the MX switch</strong> and checked the result. Until then it may hold mail that exists nowhere else.</p></div>
+        </div>
+
+        <h2 id="dns">A short DNS glossary</h2>
+        <dl class="terms">
+          <dt>MX</dt>
+          <dd>Which servers accept mail for your domain. This is the record that moves your incoming mail.</dd>
+          <dt>SPF</dt>
+          <dd>A TXT record listing who may send mail as your domain. It must include the new provider, or your outgoing mail may be marked as spam.</dd>
+          <dt>DKIM</dt>
+          <dd>Records that let the new provider sign your outgoing mail. Set up from the new provider&rsquo;s admin pages.</dd>
+          <dt>Autodiscover / autoconfig</dt>
+          <dd>Records that let mail apps find the right server settings from just an email address.</dd>
+          <dt>TTL</dt>
+          <dd>How long, in seconds, other servers may remember a record before asking again.</dd>
+        </dl>
+        <p>MXGlide does not change DNS for you. Those records stay under your control, at whoever hosts your domain&rsquo;s DNS.</p>
+        <h2 id="next" class="guide-next-title">Read next</h2>
+        <div class="row g-3 guide-next">
+          <div class="col-md-6">
+            <a class="mx-card mx-card-hover guide-card" href="/help/many-mailboxes.html">
+              <span class="mx-icon"><i class="bi bi-collection" aria-hidden="true"></i></span>
+              <h3>Moving many mailboxes at once</h3>
+              <p>Queue a whole office from one list, and what each column in the list means.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div class="col-md-6">
+            <a class="mx-card mx-card-hover guide-card" href="/help/troubleshooting.html">
+              <span class="mx-icon"><i class="bi bi-life-preserver" aria-hidden="true"></i></span>
+              <h3>Troubleshooting</h3>
+              <p>What each error message means and what to do about it.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </div>
+        <div class="help-contact">
+          <div>
+            <h2>Still stuck?</h2>
+            <p>Your provider is the quickest route, since they can see your account. You can also open a ticket with us. Include the migration's ID (the code in its web address) and the last few lines of its log. Never send a password.</p>
+          </div>
+          <a class="btn btn-outline-light" href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Open a ticket</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="mx-footer py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a href="/" aria-label="MXGlide home"><img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide" loading="lazy"></a>
+      <div class="d-flex flex-wrap gap-4">
+        <a href="/">Home</a>
+        <a href="/help/">Help</a>
+        <a href="/resellers.html">Resellers</a>
+        <a href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Contact</a>
+        <a href="https://app.mxglide.com/login">Log in</a>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mono fs-8">
+      <p class="mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+      <p class="mb-0"><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/security.html">Security</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

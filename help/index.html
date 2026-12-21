@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Help and guides — MXGlide</title>
+  <meta name="description" content="Step-by-step guides for MXGlide: your first migration, Microsoft 365 setup, Gmail and Google Workspace, moving many mailboxes, switching MX records, and troubleshooting.">
+  <link rel="canonical" href="https://mxglide.com/help/">
+  <meta name="theme-color" content="#eef5ff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MXGlide">
+  <meta property="og:title" content="Help and guides">
+  <meta property="og:description" content="Step-by-step guides for MXGlide: your first migration, Microsoft 365 setup, Gmail and Google Workspace, moving many mailboxes, switching MX records, and troubleshooting.">
+  <meta property="og:url" content="https://mxglide.com/help/">
+  <meta property="og:image" content="https://mxglide.com/assets/img/og.png">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/mxglide.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg fixed-top mx-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="/" aria-label="MXGlide home">
+      <img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/#features">features</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#how">how it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security.html">security</a></li>
+        <li class="nav-item"><a class="nav-link" href="/resellers.html">resellers</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="/help/">help</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><i class="bi bi-sun-fill on-dark" aria-hidden="true"></i><i class="bi bi-moon-stars-fill on-light" aria-hidden="true"></i></button>
+        <a class="btn btn-outline-light btn-sm" href="/resellers.html">Sell MXGlide</a>
+        <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="page-head mx-grid-bg">
+    <div class="container">
+      <span class="kicker">help</span>
+      <h1>Help and guides.</h1>
+      <p>How to prepare each mail provider, run a migration, and switch over without losing mail. New here? Start with your first migration.</p>
+    </div>
+  </header>
+
+  <div class="container help-index">
+    <section class="help-group" aria-labelledby="g-start">
+      <h2 id="g-start">Running a migration</h2>
+      <p>The same steps apply whichever providers you are moving between.</p>
+      <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <a class="mx-card mx-card-hover guide-card" href="/help/first-migration.html">
+              <span class="mx-icon"><i class="bi bi-play-circle" aria-hidden="true"></i></span>
+              <h3>Your first migration</h3>
+              <p>Sign in, point MXGlide at both mailboxes, try a test run, and watch the copy.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a class="mx-card mx-card-hover guide-card" href="/help/cutover.html">
+              <span class="mx-icon"><i class="bi bi-signpost-split" aria-hidden="true"></i></span>
+              <h3>Switching over without downtime</h3>
+              <p>The order to do things in: first pass, MX records, second pass, then the old mailbox.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a class="mx-card mx-card-hover guide-card" href="/help/many-mailboxes.html">
+              <span class="mx-icon"><i class="bi bi-collection" aria-hidden="true"></i></span>
+              <h3>Moving many mailboxes at once</h3>
+              <p>Queue a whole office from one list, and what each column in the list means.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+      </div>
+    </section>
+
+    <section class="help-group" aria-labelledby="g-providers">
+      <h2 id="g-providers">Preparing your mail provider</h2>
+      <p>Most providers need something switched on or created before another service can read a mailbox. Do this first.</p>
+      <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <a class="mx-card mx-card-hover guide-card" href="/help/microsoft-365.html">
+              <span class="mx-icon"><i class="bi bi-microsoft" aria-hidden="true"></i></span>
+              <h3>Microsoft 365 and Outlook.com</h3>
+              <p>What to set up in Microsoft 365 first: IMAP, app approval, and mailbox access for an admin account.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a class="mx-card mx-card-hover guide-card" href="/help/google.html">
+              <span class="mx-icon"><i class="bi bi-google" aria-hidden="true"></i></span>
+              <h3>Gmail and Google Workspace</h3>
+              <p>App passwords, what the Workspace admin has to allow, and how labels turn into folders.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a class="mx-card mx-card-hover guide-card" href="/help/other-providers.html">
+              <span class="mx-icon"><i class="bi bi-envelope-at" aria-hidden="true"></i></span>
+              <h3>Yahoo, iCloud, Fastmail and other IMAP servers</h3>
+              <p>Where to create an app password, and what to enter for a server that is not on the list.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+      </div>
+    </section>
+
+    <section class="help-group" aria-labelledby="g-fix">
+      <h2 id="g-fix">When something goes wrong</h2>
+      <p>Most failed migrations come down to a sign-in detail. The log on each migration's page says which side refused.</p>
+      <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <a class="mx-card mx-card-hover guide-card" href="/help/troubleshooting.html">
+              <span class="mx-icon"><i class="bi bi-life-preserver" aria-hidden="true"></i></span>
+              <h3>Troubleshooting</h3>
+              <p>What each error message means and what to do about it.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        <div class="col-md-6 col-lg-8">
+          <div class="help-links">
+            <a href="/help/troubleshooting.html#sign-in"><i class="bi bi-key" aria-hidden="true"></i> Sign-in to a mailbox was rejected <span>troubleshooting</span></a>
+            <a href="/help/microsoft-365.html#approval"><i class="bi bi-shield-check" aria-hidden="true"></i> Microsoft says &ldquo;Need admin approval&rdquo; <span>microsoft 365</span></a>
+            <a href="/help/troubleshooting.html#slow"><i class="bi bi-speedometer2" aria-hidden="true"></i> A migration is slow or keeps retrying <span>troubleshooting</span></a>
+            <a href="/help/first-migration.html#copied"><i class="bi bi-list-check" aria-hidden="true"></i> What is copied, and what is not <span>first migration</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="help-group" aria-labelledby="g-more">
+      <h2 id="g-more">More</h2>
+      <p>Reference pages elsewhere on this site.</p>
+      <div class="help-links">
+        <a href="/#faq"><i class="bi bi-question-circle" aria-hidden="true"></i> Frequently asked questions <span>home page</span></a>
+        <a href="/security.html"><i class="bi bi-lock" aria-hidden="true"></i> What MXGlide stores, and for how long <span>security</span></a>
+        <a href="/resellers.html"><i class="bi bi-plug" aria-hidden="true"></i> Selling MXGlide: WHMCS module and API <span>reseller guide</span></a>
+      </div>
+    </section>
+
+    <div class="help-contact">
+      <div>
+        <h2>Can&rsquo;t find it here?</h2>
+        <p>Your provider is the quickest route, since they can see your account. You can also open a ticket with us. Include the migration&rsquo;s ID and the last few lines of its log. Never send a password.</p>
+      </div>
+      <a class="btn btn-outline-light" href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Open a ticket</a>
+    </div>
+  </div>
+</main>
+
+<footer class="mx-footer py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a href="/" aria-label="MXGlide home"><img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide" loading="lazy"></a>
+      <div class="d-flex flex-wrap gap-4">
+        <a href="/">Home</a>
+        <a href="/help/">Help</a>
+        <a href="/resellers.html">Resellers</a>
+        <a href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Contact</a>
+        <a href="https://app.mxglide.com/login">Log in</a>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mono fs-8">
+      <p class="mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+      <p class="mb-0"><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/security.html">Security</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

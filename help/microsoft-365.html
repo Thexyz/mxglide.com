@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Microsoft 365 and Outlook.com migration guide — MXGlide</title>
+  <meta name="description" content="The Microsoft 365 setup MXGlide needs before a migration: IMAP access, approving the app for your organisation, giving an admin account Full Access to mailboxes, and running the copy.">
+  <link rel="canonical" href="https://mxglide.com/help/microsoft-365.html">
+  <meta name="theme-color" content="#eef5ff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MXGlide">
+  <meta property="og:title" content="Microsoft 365 and Outlook.com migration guide">
+  <meta property="og:description" content="The Microsoft 365 setup MXGlide needs before a migration: IMAP access, approving the app for your organisation, giving an admin account Full Access to mailboxes, and running the copy.">
+  <meta property="og:url" content="https://mxglide.com/help/microsoft-365.html">
+  <meta property="og:image" content="https://mxglide.com/assets/img/og.png">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/mxglide.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg fixed-top mx-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="/" aria-label="MXGlide home">
+      <img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/#features">features</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#how">how it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security.html">security</a></li>
+        <li class="nav-item"><a class="nav-link" href="/resellers.html">resellers</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="true" href="/help/">help</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><i class="bi bi-sun-fill on-dark" aria-hidden="true"></i><i class="bi bi-moon-stars-fill on-light" aria-hidden="true"></i></button>
+        <a class="btn btn-outline-light btn-sm" href="/resellers.html">Sell MXGlide</a>
+        <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="page-head mx-grid-bg">
+    <div class="container">
+      <p class="crumbs"><a href="/help/">help</a> <i aria-hidden="true">/</i> <span>microsoft 365</span></p>
+      <h1>Microsoft 365 and Outlook.com.</h1>
+      <p>Microsoft does not accept passwords from other services, so MXGlide connects through Microsoft&rsquo;s own sign-in page. A work or school organisation has to allow that first. This guide covers the setup, then the migration itself.</p>
+      <div class="page-meta"><span class="chip">source or destination</span><span class="chip">needs a Microsoft 365 admin</span><span class="chip">about 20 minutes to set up</span></div>
+    </div>
+  </header>
+
+  <div class="container doc">
+    <div class="row g-5">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="toc" aria-label="On this page">
+          <p class="label-mono mb-2">on this page</p>
+          <a href="#overview">How sign-in works</a>
+          <a href="#which">Which setup you need</a>
+          <a href="#need">What you need</a>
+          <a href="#imap">Step 1: IMAP access</a>
+          <a href="#approval">Step 2: Approve MXGlide</a>
+          <a href="#connect">Step 3: Connect accounts</a>
+          <a href="#run">Step 4: Run the migration</a>
+          <a href="#outlook-com">Personal Outlook.com</a>
+          <a href="#notes">Good to know</a>
+          <a href="#cleanup">Afterwards</a>
+          <a href="#problems">Common problems</a>
+          <a class="toc-back" href="/help/">All guides</a>
+        </nav>
+      </aside>
+
+      <div class="col-lg-9">
+        <h2 id="overview">How MXGlide signs in to Microsoft</h2>
+        <p class="lede">You click <span class="ui">Sign in with Microsoft</span>, sign in on Microsoft&rsquo;s page, and Microsoft hands MXGlide a token that allows mail access over IMAP and nothing else.</p>
+        <ul>
+          <li>MXGlide never sees or stores the Microsoft password.</li>
+          <li>Multi-factor authentication works as usual, because the sign-in happens at Microsoft.</li>
+          <li>The token is stored encrypted and is renewed automatically while migrations run. You can disconnect the account on the <span class="ui">account</span> page at any time.</li>
+        </ul>
+
+        <h2 id="which">Which setup do you need?</h2>
+        <div class="table-wrap">
+          <table class="table table-term">
+            <thead><tr><th>You are moving</th><th>Do this</th></tr></thead>
+            <tbody>
+              <tr><td>A few work or school mailboxes, and each person can sign in themselves</td><td><a href="#imap">Step 1</a> and <a href="#approval">Step 2</a>, then each person connects their own mailbox (<a href="#own">Step 3, option A</a>).</td></tr>
+              <tr><td>A whole organisation, or mailboxes whose owners should not be involved</td><td><a href="#imap">Step 1</a> and <a href="#approval">Step 2</a>, then one admin account for every mailbox (<a href="#admin">Step 3, option B</a>).</td></tr>
+              <tr><td>A shared mailbox</td><td>Option B. A shared mailbox has no sign-in of its own.</td></tr>
+              <tr><td>A personal Outlook.com, Hotmail or Live mailbox</td><td>Skip to <a href="#outlook-com">Personal Outlook.com accounts</a>. No admin is involved.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The steps are the same whether Microsoft 365 is where the mail is coming from or where it is going.</p>
+
+        <h2 id="need">What you need</h2>
+        <ul class="check-list">
+          <li><strong>A Microsoft 365 administrator.</strong> A Global Administrator can do every step below.</li>
+          <li><strong>Mailboxes that already exist.</strong> When Microsoft 365 is the destination, create and license each mailbox first. MXGlide copies mail into mailboxes; it does not create them.</li>
+          <li><strong>PowerShell</strong>, only if you want to prepare many mailboxes at once. Everything can also be done by clicking through the admin pages.</li>
+        </ul>
+
+        <h2 id="imap">Step 1: Check that IMAP is switched on</h2>
+        <p>IMAP is on by default for Microsoft 365 mailboxes, but many organisations turn it off. It has to be on for the account that signs in to Microsoft.</p>
+        <ol>
+          <li>Open the <strong>Exchange admin center</strong> at <code>admin.exchange.microsoft.com</code>.</li>
+          <li>Go to <span class="ui">Recipients</span> &rsaquo; <span class="ui">Mailboxes</span> and select the mailbox.</li>
+          <li>On the <span class="ui">General</span> tab, under <span class="ui">Email apps &amp; mobile devices</span>, choose <span class="ui">Manage email apps settings</span>.</li>
+          <li>Set <span class="ui">IMAP</span> to enabled and save.</li>
+        </ol>
+        <p>Or with PowerShell, for one mailbox or for all of them:</p>
+<div class="term term-flat code-block">
+  <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">powershell · exchange online</span><button class="copy-btn" type="button" data-copy hidden>copy</button></div>
+  <pre class="term-body" tabindex="0"># Once per computer
+Install-Module ExchangeOnlineManagement -Scope CurrentUser
+
+# Sign in as an administrator
+Connect-ExchangeOnline -UserPrincipalName admin@yourdomain.com
+
+# See which mailboxes have IMAP switched off
+Get-CASMailbox -ResultSize Unlimited | Where-Object { -not $_.ImapEnabled }
+
+# Switch it on for one mailbox
+Set-CASMailbox -Identity anna@yourdomain.com -ImapEnabled $true</pre>
+</div>
+        <div class="callout">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          <div><p><strong>Using one admin account for every mailbox?</strong> Then IMAP must be on for that admin account. Microsoft checks the setting on the account that signs in, not on the mailbox being opened.</p></div>
+        </div>
+
+        <h2 id="approval">Step 2: Approve MXGlide for your organisation</h2>
+        <p>In most Microsoft 365 organisations, staff are not allowed to give a new app access to their mailbox on their own. An administrator has to approve MXGlide once, for everyone. Until that is done, people who try to connect see a Microsoft message such as <em>Approval required</em> or <em>Need admin approval</em>.</p>
+        <ol class="guide-steps">
+          <li>
+            <h3>Sign in to MXGlide as the administrator</h3>
+            <p>Open the <span class="ui">account</span> page and click <span class="ui">Connect a Microsoft account</span>.</p>
+          </li>
+          <li>
+            <h3>Sign in to Microsoft with an admin account</h3>
+            <p>Use a <strong>Global Administrator</strong> or <strong>Privileged Role Administrator</strong> account. Only those roles are offered the option in the next step.</p>
+          </li>
+          <li>
+            <h3>Tick the box to consent for the organisation</h3>
+            <p>Microsoft lists what MXGlide is asking for: to sign you in, to read and write mail over IMAP, and to keep that access until you disconnect. Tick <span class="ui">Consent on behalf of your organization</span>, then <span class="ui">Accept</span>.</p>
+          </li>
+          <li>
+            <h3>Check it worked</h3>
+            <p>You are returned to MXGlide and the admin account is listed under <span class="ui">microsoft 365 sign-in</span>. From now on, anyone in your organisation can connect their own mailbox without seeing an approval message.</p>
+          </li>
+        </ol>
+        <p>You can review or remove the approval later in the <strong>Microsoft Entra admin center</strong>, under <span class="ui">Enterprise apps</span> &rsaquo; <span class="ui">MXGlide</span> &rsaquo; <span class="ui">Permissions</span>.</p>
+        <div class="callout">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          <div><p><strong>What the approval allows.</strong> It lets MXGlide open a mailbox only when someone who has access to that mailbox signs in. It does not give MXGlide access to every mailbox in the organisation.</p></div>
+        </div>
+
+        <h2 id="connect">Step 3: Connect the Microsoft account that will open the mailboxes</h2>
+        <p>Pick one of two ways.</p>
+
+        <h3 id="own">Option A: each person connects their own mailbox</h3>
+        <p>Best for a handful of mailboxes. Each mailbox owner signs in to Microsoft once.</p>
+        <ol>
+          <li>In MXGlide, open <span class="ui">account</span> and click <span class="ui">Connect a Microsoft account</span>.</li>
+          <li>Sign in as the mailbox owner. The address appears in the list.</li>
+          <li>Repeat for each mailbox. One MXGlide account can hold several Microsoft connections.</li>
+        </ol>
+
+        <h3 id="admin">Option B: one admin account for every mailbox</h3>
+        <p>Best for a whole organisation, and the only way to reach shared mailboxes. One account is given <strong>Full Access</strong> to each mailbox, and MXGlide opens every mailbox through it. Nobody else has to sign in.</p>
+        <ol class="guide-steps">
+          <li>
+            <h3>Choose the account</h3>
+            <p>Use an account that has a mailbox of its own and has IMAP switched on (<a href="#imap">Step 1</a>). A dedicated account such as <code>migration@yourdomain.com</code> is easy to remove afterwards.</p>
+          </li>
+          <li>
+            <h3>Give it Full Access to each mailbox</h3>
+            <p>In the Exchange admin center: <span class="ui">Recipients</span> &rsaquo; <span class="ui">Mailboxes</span> &rsaquo; select the mailbox &rsaquo; <span class="ui">Delegation</span> &rsaquo; <span class="ui">Read and manage (Full Access)</span> &rsaquo; <span class="ui">Edit</span>, then add the account.</p>
+            <p>For more than a few mailboxes, PowerShell is quicker:</p>
+<div class="term term-flat code-block">
+  <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">powershell · grant full access</span><button class="copy-btn" type="button" data-copy hidden>copy</button></div>
+  <pre class="term-body" tabindex="0">Connect-ExchangeOnline -UserPrincipalName admin@yourdomain.com
+
+# One mailbox
+Add-MailboxPermission -Identity anna@yourdomain.com `
+  -User migration@yourdomain.com -AccessRights FullAccess `
+  -InheritanceType All -AutoMapping $false
+
+# Every user mailbox and shared mailbox
+Get-Mailbox -ResultSize Unlimited -RecipientTypeDetails UserMailbox,SharedMailbox |
+  Add-MailboxPermission -User migration@yourdomain.com -AccessRights FullAccess `
+    -InheritanceType All -AutoMapping $false</pre>
+</div>
+            <p><code>-AutoMapping $false</code> stops every mailbox from appearing in that account&rsquo;s Outlook.</p>
+          </li>
+          <li>
+            <h3>Wait for the permission to take effect</h3>
+            <p>Microsoft can take a while to apply new mailbox permissions. Allow up to an hour before the first migration. A <a href="/help/first-migration.html#options">test run</a> tells you when it is ready.</p>
+          </li>
+          <li>
+            <h3>Connect that account in MXGlide</h3>
+            <p>On the <span class="ui">account</span> page, click <span class="ui">Connect a Microsoft account</span> and sign in as the account you chose. If it is the same admin account you used in Step 2, it is already connected.</p>
+          </li>
+        </ol>
+
+        <h2 id="run">Step 4: Run the migration</h2>
+        <ol class="guide-steps">
+          <li>
+            <h3>Start a new migration</h3>
+            <p>Click <span class="ui">New migration</span>. On the Microsoft side, choose the provider <span class="ui">Microsoft 365 / Outlook.com</span>. The server name is filled in for you and there is no password box.</p>
+          </li>
+          <li>
+            <h3>Enter the mailbox and choose the Microsoft account</h3>
+            <ul>
+              <li><span class="ui">mailbox</span>: the address of the mailbox to copy from or into, for example <code>anna@yourdomain.com</code>.</li>
+              <li><span class="ui">microsoft account</span>: the connected account that will open it. With option A that is the same address. With option B it is the admin account.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Fill in the other side and try a test run</h3>
+            <p>Complete the other panel for the other provider, tick <span class="ui">Test run</span>, and start. A test run signs in to both mailboxes and lists the folders without copying anything. If it finishes as <span class="chip chip-ok">done</span>, the Microsoft setup is correct.</p>
+          </li>
+          <li>
+            <h3>Run it for real</h3>
+            <p>Click <span class="ui">Run again</span>, leave <span class="ui">Test run</span> unticked, and start. The rest works as described in <a href="/help/first-migration.html">Your first migration</a>.</p>
+          </li>
+        </ol>
+
+        <h3 id="batch">Many mailboxes in one go</h3>
+        <p>With option B you can queue a whole organisation from one list. Choose <span class="ui">many mailboxes</span>, set the provider and the Microsoft account once, and put one mailbox on each line. Leave the password empty on the Microsoft side.</p>
+<div class="term term-flat code-block">
+  <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">into microsoft 365</span><button class="copy-btn" type="button" data-copy hidden>copy</button></div>
+  <pre class="term-body" tabindex="0"># old mailbox, old password, new Microsoft 365 mailbox
+anna@oldhost.example, old-password-1, anna@yourdomain.com
+ben@oldhost.example, old-password-2, ben@yourdomain.com</pre>
+</div>
+<div class="term term-flat code-block">
+  <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">out of microsoft 365</span><button class="copy-btn" type="button" data-copy hidden>copy</button></div>
+  <pre class="term-body" tabindex="0"># Microsoft 365 mailbox, (empty), new mailbox, new password
+anna@yourdomain.com, , anna@newhost.example, new-password-1
+ben@yourdomain.com, , ben@newhost.example, new-password-2</pre>
+</div>
+        <p>More detail is in <a href="/help/many-mailboxes.html">Moving many mailboxes at once</a>.</p>
+
+        <h2 id="outlook-com">Personal Outlook.com, Hotmail and Live accounts</h2>
+        <p>Personal accounts have no administrator, so Steps 1 to 3 do not apply. There is one setting to change, because IMAP is off by default on personal accounts.</p>
+        <ol>
+          <li>Sign in at <code>outlook.com</code> and open <span class="ui">Settings</span> (the cog).</li>
+          <li>Go to <span class="ui">Mail</span> &rsaquo; <span class="ui">Forwarding and IMAP</span>.</li>
+          <li>Under <span class="ui">POP and IMAP</span>, turn on <span class="ui">Let devices and apps use IMAP</span> and save.</li>
+          <li>In MXGlide, choose the provider <span class="ui">Microsoft 365 / Outlook.com</span>, click <span class="ui">Sign in with Microsoft</span>, and sign in with the personal account. Enter the same address as the <span class="ui">mailbox</span>.</li>
+        </ol>
+
+        <h2 id="notes">Good to know about Microsoft 365</h2>
+        <h3>Folder names are translated</h3>
+        <p>Microsoft uses its own names for three standard folders. MXGlide renames them in both directions so mail lands where Outlook expects it.</p>
+        <div class="table-wrap">
+          <table class="table table-term">
+            <thead><tr><th>Elsewhere</th><th>In Microsoft 365</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Sent</td><td class="mono">Sent Items</td></tr>
+              <tr><td class="mono">Trash</td><td class="mono">Deleted Items</td></tr>
+              <tr><td class="mono">Junk</td><td class="mono">Junk Email</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Limits set by Microsoft</h3>
+        <ul>
+          <li><strong>Message size.</strong> By default a mailbox accepts messages up to about 35&nbsp;MB. Larger messages are refused by Microsoft and named in the migration log. An administrator can raise the limit, up to 150&nbsp;MB.</li>
+          <li><strong>Online archives.</strong> The In-Place Archive (&ldquo;Online Archive&rdquo;) cannot be reached over IMAP, so it is not copied. Move anything you need into the main mailbox first.</li>
+          <li><strong>Calendars, contacts and rules</strong> are not available over IMAP and are not copied.</li>
+          <li><strong>Speed.</strong> Microsoft slows down connections that move a lot of mail quickly. If a migration keeps getting interrupted, run it again with <span class="ui">Gentle mode</span> ticked.</li>
+        </ul>
+        <h3>MX records for Microsoft 365</h3>
+        <p>When Microsoft 365 is the destination, your domain&rsquo;s exact MX record is shown in the Microsoft 365 admin center under <span class="ui">Settings</span> &rsaquo; <span class="ui">Domains</span> &rsaquo; your domain &rsaquo; <span class="ui">DNS records</span>. It usually looks like <code>yourdomain-com.mail.protection.outlook.com</code>. When to change it is covered in <a href="/help/cutover.html">Switching over without downtime</a>.</p>
+
+        <h2 id="cleanup">Afterwards: remove the access</h2>
+        <p>Once the last pass has run and the mailboxes are checked, take away what you added.</p>
+        <ol>
+          <li>In MXGlide, open <span class="ui">account</span> and click <span class="ui">Disconnect</span> next to each Microsoft account. MXGlide deletes its token.</li>
+          <li>If you used option B, remove Full Access:</li>
+        </ol>
+<div class="term term-flat code-block">
+  <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">powershell · remove full access</span><button class="copy-btn" type="button" data-copy hidden>copy</button></div>
+  <pre class="term-body" tabindex="0">Get-Mailbox -ResultSize Unlimited -RecipientTypeDetails UserMailbox,SharedMailbox |
+  Remove-MailboxPermission -User migration@yourdomain.com -AccessRights FullAccess `
+    -InheritanceType All -Confirm:$false</pre>
+</div>
+        <ol start="3">
+          <li>Delete or disable the migration account if you created one.</li>
+          <li>Optionally, remove MXGlide from <span class="ui">Enterprise apps</span> in the Microsoft Entra admin center. That withdraws the approval from Step 2.</li>
+        </ol>
+
+        <h2 id="problems">Common Microsoft 365 problems</h2>
+        <dl class="terms">
+          <dt>Microsoft shows &ldquo;Approval required&rdquo; or &ldquo;Need admin approval&rdquo;</dt>
+          <dd>MXGlide has not been approved for the organisation yet. An administrator needs to do <a href="#approval">Step 2</a>.</dd>
+
+          <dt>&ldquo;Microsoft did not grant mail access. Check that IMAP access was approved and try again.&rdquo;</dt>
+          <dd>The sign-in finished, but Microsoft did not include mail access. This happens when the consent screen is declined or the approval in Step 2 is missing. Connect again and accept the request.</dd>
+
+          <dt>&ldquo;The Microsoft sign-in expired. Please start it again.&rdquo;</dt>
+          <dd>The Microsoft page was left open for more than 15 minutes, or was opened in a different browser. Click <span class="ui">Connect a Microsoft account</span> again.</dd>
+
+          <dt>&ldquo;Sign-in to the source mailbox was rejected&rdquo; (or destination)</dt>
+          <dd>Microsoft accepted the token but refused the mailbox. Check, in this order:
+            <ul>
+              <li>the <span class="ui">mailbox</span> address is spelled correctly and the mailbox exists and is licensed;</li>
+              <li>IMAP is on for the connected account (<a href="#imap">Step 1</a>);</li>
+              <li>with option B, the connected account has Full Access to that mailbox and the permission has had time to apply;</li>
+              <li>your organisation has no security policy that blocks IMAP connections. Ask whoever manages Conditional Access or security defaults.</li>
+            </ul>
+          </dd>
+
+          <dt>&ldquo;Microsoft sign-in for &hellip; has expired. Reconnect it on the Account page.&rdquo;</dt>
+          <dd>Microsoft withdrew the token. That happens after a password change, when an administrator revokes sessions, or after a long period without use. Connect the account again and click <span class="ui">Run again</span>.</dd>
+
+          <dt>The provider list says &ldquo;Microsoft 365 / Outlook.com (not available)&rdquo;</dt>
+          <dd>Microsoft sign-in is not switched on for the service yet. <a href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Contact support</a>.</dd>
+        </dl>
+        <p>Other errors are covered in <a href="/help/troubleshooting.html">Troubleshooting</a>.</p>
+        <h2 id="next" class="guide-next-title">Read next</h2>
+        <div class="row g-3 guide-next">
+          <div class="col-md-6">
+            <a class="mx-card mx-card-hover guide-card" href="/help/many-mailboxes.html">
+              <span class="mx-icon"><i class="bi bi-collection" aria-hidden="true"></i></span>
+              <h3>Moving many mailboxes at once</h3>
+              <p>Queue a whole office from one list, and what each column in the list means.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div class="col-md-6">
+            <a class="mx-card mx-card-hover guide-card" href="/help/cutover.html">
+              <span class="mx-icon"><i class="bi bi-signpost-split" aria-hidden="true"></i></span>
+              <h3>Switching over without downtime</h3>
+              <p>The order to do things in: first pass, MX records, second pass, then the old mailbox.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </div>
+        <div class="help-contact">
+          <div>
+            <h2>Still stuck?</h2>
+            <p>Your provider is the quickest route, since they can see your account. You can also open a ticket with us. Include the migration's ID (the code in its web address) and the last few lines of its log. Never send a password.</p>
+          </div>
+          <a class="btn btn-outline-light" href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Open a ticket</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="mx-footer py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a href="/" aria-label="MXGlide home"><img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide" loading="lazy"></a>
+      <div class="d-flex flex-wrap gap-4">
+        <a href="/">Home</a>
+        <a href="/help/">Help</a>
+        <a href="/resellers.html">Resellers</a>
+        <a href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Contact</a>
+        <a href="https://app.mxglide.com/login">Log in</a>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mono fs-8">
+      <p class="mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+      <p class="mb-0"><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/security.html">Security</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

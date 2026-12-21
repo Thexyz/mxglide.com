@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Your first migration — MXGlide</title>
+  <meta name="description" content="How to run an email migration with MXGlide, from signing in to checking the result: what to enter for each mailbox, how the test run works, and what is copied.">
+  <link rel="canonical" href="https://mxglide.com/help/first-migration.html">
+  <meta name="theme-color" content="#eef5ff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MXGlide">
+  <meta property="og:title" content="Your first migration">
+  <meta property="og:description" content="How to run an email migration with MXGlide, from signing in to checking the result: what to enter for each mailbox, how the test run works, and what is copied.">
+  <meta property="og:url" content="https://mxglide.com/help/first-migration.html">
+  <meta property="og:image" content="https://mxglide.com/assets/img/og.png">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/mxglide.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg fixed-top mx-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="/" aria-label="MXGlide home">
+      <img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/#features">features</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#how">how it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security.html">security</a></li>
+        <li class="nav-item"><a class="nav-link" href="/resellers.html">resellers</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="true" href="/help/">help</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><i class="bi bi-sun-fill on-dark" aria-hidden="true"></i><i class="bi bi-moon-stars-fill on-light" aria-hidden="true"></i></button>
+        <a class="btn btn-outline-light btn-sm" href="/resellers.html">Sell MXGlide</a>
+        <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="page-head mx-grid-bg">
+    <div class="container">
+      <p class="crumbs"><a href="/help/">help</a> <i aria-hidden="true">/</i> <span>first migration</span></p>
+      <h1>Your first migration.</h1>
+      <p>One mailbox, start to finish. It takes a few minutes to set up; the copy itself runs on our servers and can take anything from minutes to several hours depending on the size of the mailbox.</p>
+      <div class="page-meta"><span class="chip">one mailbox</span><span class="chip">about 5 minutes to set up</span></div>
+    </div>
+  </header>
+
+  <div class="container doc">
+    <div class="row g-5">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="toc" aria-label="On this page">
+          <p class="label-mono mb-2">on this page</p>
+          <a href="#before">Before you start</a>
+          <a href="#steps">Step by step</a>
+          <a href="#options">The two options</a>
+          <a href="#status">What the statuses mean</a>
+          <a href="#copied">What is copied</a>
+          <a href="#allowance">Mailbox allowance</a>
+          <a href="#after">Stopping and deleting</a>
+          <a class="toc-back" href="/help/">All guides</a>
+        </nav>
+      </aside>
+
+      <div class="col-lg-9">
+        <h2 id="before">Before you start</h2>
+        <ul class="check-list">
+          <li><strong>Access to MXGlide.</strong> Accounts are created by your hosting company or IT provider. If you do not have one, ask them.</li>
+          <li><strong>The new mailbox already exists.</strong> MXGlide copies mail into a mailbox. It does not create mailboxes.</li>
+          <li><strong>Sign-in details for both mailboxes.</strong> Many providers want an app password instead of the normal one, and Microsoft 365 uses its own sign-in page. Check the guide for your provider first:
+            <a href="/help/microsoft-365.html">Microsoft 365</a>,
+            <a href="/help/google.html">Gmail and Google Workspace</a>,
+            <a href="/help/other-providers.html">Yahoo, iCloud, Fastmail and others</a>.</li>
+        </ul>
+
+        <h2 id="steps">Step by step</h2>
+        <ol class="guide-steps">
+          <li>
+            <h3>Sign in</h3>
+            <p>In your provider&rsquo;s client area, open the MXGlide service and click <span class="ui">Open MXGlide</span>. That signs you in without a password.</p>
+            <p>You can also sign in at <a href="https://app.mxglide.com/login">app.mxglide.com</a> with your email address and a password, once you have set one on the <span class="ui">account</span> page.</p>
+          </li>
+          <li>
+            <h3>Start a new migration</h3>
+            <p>Click <span class="ui">New migration</span>. You will see two panels: <span class="ui">Where the mail is now</span> on the left and <span class="ui">Where it is going</span> on the right.</p>
+          </li>
+          <li>
+            <h3>Fill in both sides</h3>
+            <p>For each side, choose the <span class="ui">provider</span>. If yours is on the list, MXGlide already knows the server name. Otherwise choose <span class="ui">Other IMAP server</span> and enter:</p>
+            <ul>
+              <li><span class="ui">imap server</span>: the incoming mail server name, for example <code>mail.example.com</code>. Your mail host&rsquo;s setup instructions list it.</li>
+              <li><span class="ui">port</span>: <code>993 SSL</code> in almost every case. Choose <code>143 TLS</code> only if the host says so.</li>
+            </ul>
+            <p>Then enter the <span class="ui">mailbox</span> (the full email address) and its <span class="ui">password</span>. For Microsoft 365 there is no password box; you click <span class="ui">Sign in with Microsoft</span> instead.</p>
+          </li>
+          <li>
+            <h3>Try a test run first</h3>
+            <p>Tick <span class="ui">Test run</span> and click <span class="ui">Start migration</span>. MXGlide signs in to both mailboxes and lists what it would copy, without copying anything. It is the quickest way to find a wrong password or server name.</p>
+            <p>When the test finishes, click <span class="ui">Run again</span>. Everything is filled in for you except the passwords, which are erased when a run ends. Enter them again, leave <span class="ui">Test run</span> unticked, and start.</p>
+          </li>
+          <li>
+            <h3>Watch it, or don&rsquo;t</h3>
+            <p>The migration starts within a minute. Its page shows the folder being copied, the speed, and the full log. You can close the page; the copy keeps running on our servers. Come back to <span class="ui">migrations</span> at any time to see progress.</p>
+          </li>
+          <li>
+            <h3>Check the result</h3>
+            <p>When the status reads <span class="chip chip-ok">done</span>, open the new mailbox in webmail and compare a few folders with the old one. The line under the progress bar shows how many messages were copied.</p>
+          </li>
+        </ol>
+
+        <div class="callout">
+          <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+          <div><p><strong>Running it again is safe.</strong> A second run copies only what arrived since the first. That is how you move a mailbox with no downtime: see <a href="/help/cutover.html">Switching over without downtime</a>.</p></div>
+        </div>
+
+        <h2 id="options">The two options</h2>
+        <dl class="terms">
+          <dt>Test run</dt>
+          <dd>Connects to both mailboxes and lists what would be copied. Nothing is written to the new mailbox.</dd>
+          <dt>Gentle mode</dt>
+          <dd>Limits the transfer speed. Use it when a mail server slows down or disconnects fast copies. The migration takes longer but is less likely to be interrupted.</dd>
+        </dl>
+
+        <h2 id="status">What the statuses mean</h2>
+        <div class="table-wrap">
+          <table class="table table-term">
+            <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><span class="chip">queued</span></td><td>Waiting to start. Usually under a minute. Longer if several of your migrations are already running, since only a few run at once.</td></tr>
+              <tr><td><span class="chip chip-running">running</span></td><td>Copying. If a connection drops, MXGlide retries by itself and carries on from where it stopped.</td></tr>
+              <tr><td><span class="chip chip-ok">done</span></td><td>Finished without errors.</td></tr>
+              <tr><td><span class="chip chip-err">failed</span></td><td>Stopped with an error. The reason is shown in red above the log. See <a href="/help/troubleshooting.html">Troubleshooting</a>.</td></tr>
+              <tr><td><span class="chip chip-warn">stopped</span></td><td>You clicked <span class="ui">Stop</span>. Mail already copied stays in the new mailbox.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="copied">What is copied, and what is not</h2>
+        <p>MXGlide uses IMAP, the standard way mail programs read a mailbox. That decides what it can see.</p>
+        <div class="table-wrap">
+          <table class="table table-term">
+            <thead><tr><th>Copied</th><th>Not copied</th></tr></thead>
+            <tbody>
+              <tr><td>Every message, with its attachments</td><td>Calendars and contacts</td></tr>
+              <tr><td>Folders and sub-folders</td><td>Rules, filters and auto-replies</td></tr>
+              <tr><td>Original dates</td><td>Signatures and other mail-app settings</td></tr>
+              <tr><td>Read, replied and flagged markers</td><td>Notes and tasks</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Calendars and contacts can usually be exported from the old provider and imported at the new one. Their own help pages explain how.</p>
+        <div class="callout callout-ok">
+          <i class="bi bi-shield-check" aria-hidden="true"></i>
+          <div><p><strong>Nothing is deleted from the old mailbox.</strong> MXGlide only reads from the source and only adds to the destination. If you stop or delete a migration, the mail in both mailboxes stays as it is.</p></div>
+        </div>
+
+        <h2 id="allowance">Your mailbox allowance</h2>
+        <p>Your plan covers a number of mailboxes, set by your provider. Each pair of old and new mailbox counts once, the first time you use it. Running the same pair again, as often as you like, does not use more. The <span class="ui">migrations</span> page and the <span class="ui">account</span> page show how many you have used.</p>
+
+        <h2 id="after">Stopping and deleting</h2>
+        <ul>
+          <li><span class="ui">Stop</span> ends a running migration within a few seconds. What was copied stays.</li>
+          <li><span class="ui">Run again</span> starts the same migration again and copies only what is new.</li>
+          <li><span class="ui">Delete</span> removes the migration and its log from MXGlide. It does not touch either mailbox.</li>
+        </ul>
+        <h2 id="next" class="guide-next-title">Read next</h2>
+        <div class="row g-3 guide-next">
+          <div class="col-md-6">
+            <a class="mx-card mx-card-hover guide-card" href="/help/cutover.html">
+              <span class="mx-icon"><i class="bi bi-signpost-split" aria-hidden="true"></i></span>
+              <h3>Switching over without downtime</h3>
+              <p>The order to do things in: first pass, MX records, second pass, then the old mailbox.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div class="col-md-6">
+            <a class="mx-card mx-card-hover guide-card" href="/help/many-mailboxes.html">
+              <span class="mx-icon"><i class="bi bi-collection" aria-hidden="true"></i></span>
+              <h3>Moving many mailboxes at once</h3>
+              <p>Queue a whole office from one list, and what each column in the list means.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </div>
+        <div class="help-contact">
+          <div>
+            <h2>Still stuck?</h2>
+            <p>Your provider is the quickest route, since they can see your account. You can also open a ticket with us. Include the migration's ID (the code in its web address) and the last few lines of its log. Never send a password.</p>
+          </div>
+          <a class="btn btn-outline-light" href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Open a ticket</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="mx-footer py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a href="/" aria-label="MXGlide home"><img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide" loading="lazy"></a>
+      <div class="d-flex flex-wrap gap-4">
+        <a href="/">Home</a>
+        <a href="/help/">Help</a>
+        <a href="/resellers.html">Resellers</a>
+        <a href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Contact</a>
+        <a href="https://app.mxglide.com/login">Log in</a>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mono fs-8">
+      <p class="mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+      <p class="mb-0"><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/security.html">Security</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Troubleshooting — MXGlide</title>
+  <meta name="description" content="What MXGlide&#x27;s error messages mean and how to fix them: rejected sign-ins, servers that cannot be reached, slow or interrupted migrations, missing folders and duplicates.">
+  <link rel="canonical" href="https://mxglide.com/help/troubleshooting.html">
+  <meta name="theme-color" content="#eef5ff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MXGlide">
+  <meta property="og:title" content="Troubleshooting">
+  <meta property="og:description" content="What MXGlide&#x27;s error messages mean and how to fix them: rejected sign-ins, servers that cannot be reached, slow or interrupted migrations, missing folders and duplicates.">
+  <meta property="og:url" content="https://mxglide.com/help/troubleshooting.html">
+  <meta property="og:image" content="https://mxglide.com/assets/img/og.png">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/mxglide.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg fixed-top mx-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="/" aria-label="MXGlide home">
+      <img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/#features">features</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#how">how it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security.html">security</a></li>
+        <li class="nav-item"><a class="nav-link" href="/resellers.html">resellers</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="true" href="/help/">help</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><i class="bi bi-sun-fill on-dark" aria-hidden="true"></i><i class="bi bi-moon-stars-fill on-light" aria-hidden="true"></i></button>
+        <a class="btn btn-outline-light btn-sm" href="/resellers.html">Sell MXGlide</a>
+        <a class="btn btn-primary btn-sm" href="https://app.mxglide.com/login">Log in <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="page-head mx-grid-bg">
+    <div class="container">
+      <p class="crumbs"><a href="/help/">help</a> <i aria-hidden="true">/</i> <span>troubleshooting</span></p>
+      <h1>Troubleshooting.</h1>
+      <p>Find the message you are seeing, or the symptom. Each migration&rsquo;s page shows the reason it failed in red, and the log underneath has the detail.</p>
+      <div class="page-meta"><span class="chip">all providers</span></div>
+    </div>
+  </header>
+
+  <div class="container doc">
+    <div class="row g-5">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="toc" aria-label="On this page">
+          <p class="label-mono mb-2">on this page</p>
+          <a href="#read-log">Reading the log</a>
+          <a href="#sign-in">Sign-in rejected</a>
+          <a href="#connect">Cannot connect</a>
+          <a href="#queued">Stuck on queued</a>
+          <a href="#slow">Slow or retrying</a>
+          <a href="#errors">Stopped with errors</a>
+          <a href="#other-messages">Other messages</a>
+          <a href="#results">Unexpected results</a>
+          <a href="#account">Signing in to MXGlide</a>
+          <a class="toc-back" href="/help/">All guides</a>
+        </nav>
+      </aside>
+
+      <div class="col-lg-9">
+        <h2 id="read-log">First: read the last lines of the log</h2>
+        <p>Open the migration from the <span class="ui">migrations</span> page. The box at the bottom is the full log of the copy. Scroll to the end: the last few lines before <code>job failed</code> nearly always name the mailbox, folder or message that caused the problem. Lines starting with <code>[mxglide]</code> are written by MXGlide itself and show each attempt and retry.</p>
+
+        <h2 id="sign-in">Sign-in was rejected</h2>
+        <span class="err-msg">Sign-in to the source mailbox was rejected. Check its username and password.<br>Sign-in to the destination mailbox was rejected. Check its username and password.</span>
+        <p>The mail server refused the details for that side. MXGlide stops after the second refusal, so the mailbox does not get locked out by repeated attempts.</p>
+        <ul>
+          <li><strong>Check the mailbox name.</strong> It is usually the full email address.</li>
+          <li><strong>Use an app password where the provider requires one.</strong> Gmail, Google Workspace, Yahoo, iCloud and Fastmail all reject the normal password. See the <a href="/help/google.html">Google</a> and <a href="/help/other-providers.html">other providers</a> guides.</li>
+          <li><strong>Microsoft 365:</strong> there is no password, so the cause is a setting. See <a href="/help/microsoft-365.html#problems">Common Microsoft 365 problems</a>.</li>
+          <li><strong>Try the same details in webmail</strong> or a mail app. If they fail there too, reset the password at the provider.</li>
+        </ul>
+        <p>Then click <span class="ui">Run again</span> and enter the corrected details.</p>
+
+        <h2 id="connect">A server could not be reached</h2>
+        <span class="err-msg">Could not connect to the source server.<br>Could not connect to the destination server.<br>A secure (TLS) connection could not be established.</span>
+        <ul>
+          <li>Check the <span class="ui">imap server</span> name against the host&rsquo;s setup instructions. A common slip is entering the webmail address.</li>
+          <li>Check the <span class="ui">port</span>. Use <code>993 SSL</code> unless the host specifically says 143.</li>
+          <li>If the server only accepts connections from listed addresses, it needs to allow MXGlide. <a href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Ask support</a> for the address.</li>
+          <li>The server may simply be down. MXGlide retries by itself several times before giving up.</li>
+        </ul>
+        <p>Two related messages appear straight away, when you submit the form:</p>
+        <span class="err-msg">Source: could not find a server called &hellip; Check the spelling.<br>Source: that server is not reachable from MXGlide.</span>
+        <p>The first means the name does not exist. The second means the name points at a private or internal network address, which MXGlide will not connect to. Use the server&rsquo;s public name.</p>
+
+        <h2 id="queued">A migration stays on &ldquo;queued&rdquo;</h2>
+        <p>A new migration normally starts within a minute. It waits longer when others are already running, because only a few run at once per account. Nothing needs doing: it starts when one finishes. If nothing at all has started after ten minutes, contact support.</p>
+
+        <h2 id="slow">A migration is slow, or keeps retrying</h2>
+        <p>Large mailboxes take hours, and the speed is set mostly by the two mail servers. Lines such as <code>sync exited with code &hellip;, retrying</code> in the log are normal on long copies: a connection dropped, and MXGlide carried on from where it stopped. It tries up to 15 times.</p>
+        <ul>
+          <li>If the attempts run out, click <span class="ui">Run again</span>. Mail already copied is skipped.</li>
+          <li>If it keeps being cut off, run it again with <span class="ui">Gentle mode</span> ticked. That limits the speed, which keeps strict servers from disconnecting.</li>
+          <li>Gmail has daily limits that stop a large copy partway. See <a href="/help/google.html#limits">Google&rsquo;s daily transfer limits</a>.</li>
+        </ul>
+
+        <h2 id="errors">The sync stopped with errors</h2>
+        <span class="err-msg">The sync stopped with errors (code &hellip;). Open the log for details.</span>
+        <p>Most of the mailbox was usually copied, and a few messages or folders were refused. Look near the end of the log for the reason. The common ones:</p>
+        <ul>
+          <li><strong>A message is too large</strong> for the new mailbox. Every provider has a size limit per message. The log names the message; forward it another way or raise the limit if your provider allows it.</li>
+          <li><strong>The new mailbox is full.</strong> Add storage, then run again.</li>
+          <li><strong>A folder name is not allowed</strong> by the new server, for example because of an unusual character. Rename the folder in the old mailbox and run again.</li>
+        </ul>
+
+        <h2 id="other-messages">Other messages</h2>
+        <dl class="terms">
+          <dt>The stored password for this job is no longer available. Start the migration again.</dt>
+          <dd>Passwords are erased when a run ends, and this run was interrupted after that point. Click <span class="ui">Run again</span> and enter them.</dd>
+          <dt>The worker stopped unexpectedly.</dt>
+          <dd>The copy was interrupted on our side, for example by a server restart. Click <span class="ui">Run again</span>; it continues from where it stopped.</dd>
+          <dt>&hellip; is already queued or running.</dt>
+          <dd>That pair of mailboxes has a migration in progress. Open it from the <span class="ui">migrations</span> page instead of starting another.</dd>
+          <dt>Your plan&rsquo;s mailbox allowance is used up. Ask your provider to add more mailboxes.</dt>
+          <dd>Every new pair of mailboxes uses one from your allowance. Running an existing pair again does not. Your provider can raise the number.</dd>
+          <dt>You are submitting very quickly. Wait a few minutes and try again.</dt>
+          <dd>A safety limit on how many migrations can be created in a short time. To queue many mailboxes, use <a href="/help/many-mailboxes.html">a list</a> instead of submitting them one by one.</dd>
+          <dt>Source and destination are the same mailbox.</dt>
+          <dd>Both sides have the same server and the same mailbox. Check which side is which.</dd>
+        </dl>
+
+        <h2 id="results">The result is not what you expected</h2>
+        <dl class="terms">
+          <dt>Folders are missing in the new mailbox</dt>
+          <dd>Some mail apps show only folders you have subscribed to. Look in webmail first, or refresh the folder list in the app. Folders that were empty in the old mailbox are still created.</dd>
+          <dt>Sent or deleted mail is in a folder with a different name</dt>
+          <dd>Providers name their standard folders differently. MXGlide renames the Microsoft 365 and Gmail ones; others keep the old server&rsquo;s name. See <a href="/help/other-providers.html#folders">What happens to folder names</a>.</dd>
+          <dt>Some messages appear twice</dt>
+          <dd>Running the same migration again never duplicates mail. Duplicates come from three other causes: the mail was also copied by another tool, a message was moved between folders in the old mailbox between two passes, or the source is Gmail, where a message with two labels is copied into both folders.</dd>
+          <dt>Calendars and contacts did not come across</dt>
+          <dd>They are not part of a mailbox as IMAP sees it. See <a href="/help/first-migration.html#copied">What is copied, and what is not</a>.</dd>
+          <dt>The message count is lower than expected</dt>
+          <dd>A <span class="ui">Run again</span> reports only the messages copied in that run, not the total in the mailbox.</dd>
+        </dl>
+
+        <h2 id="account">Signing in to MXGlide</h2>
+        <dl class="terms">
+          <dt>I have no password</dt>
+          <dd>You do not need one. Use the <span class="ui">Open MXGlide</span> button in your provider&rsquo;s client area. You can set a password on the <span class="ui">account</span> page if you also want to sign in directly.</dd>
+          <dt>The link from my provider says it has expired</dt>
+          <dd>Each link works once and for two minutes. Go back to the client area and click the button again.</dd>
+          <dt>I was signed out</dt>
+          <dd>Sessions end after 30 minutes without activity. Migrations keep running while you are signed out.</dd>
+          <dt>My account is suspended</dt>
+          <dd>Your provider controls that. Contact them.</dd>
+        </dl>
+        <h2 id="next" class="guide-next-title">Read next</h2>
+        <div class="row g-3 guide-next">
+          <div class="col-md-6">
+            <a class="mx-card mx-card-hover guide-card" href="/help/microsoft-365.html">
+              <span class="mx-icon"><i class="bi bi-microsoft" aria-hidden="true"></i></span>
+              <h3>Microsoft 365 and Outlook.com</h3>
+              <p>What to set up in Microsoft 365 first: IMAP, app approval, and mailbox access for an admin account.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div class="col-md-6">
+            <a class="mx-card mx-card-hover guide-card" href="/help/google.html">
+              <span class="mx-icon"><i class="bi bi-google" aria-hidden="true"></i></span>
+              <h3>Gmail and Google Workspace</h3>
+              <p>App passwords, what the Workspace admin has to allow, and how labels turn into folders.</p>
+              <span class="go">read the guide <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </div>
+        <div class="help-contact">
+          <div>
+            <h2>Still stuck?</h2>
+            <p>Your provider is the quickest route, since they can see your account. You can also open a ticket with us. Include the migration's ID (the code in its web address) and the last few lines of its log. Never send a password.</p>
+          </div>
+          <a class="btn btn-outline-light" href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Open a ticket</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="mx-footer py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a href="/" aria-label="MXGlide home"><img class="on-dark" src="/assets/img/mxglide-logo-dark.png" width="900" height="204" alt="MXGlide" loading="lazy"><img class="on-light" src="/assets/img/mxglide-logo-light.png" width="900" height="204" alt="MXGlide" loading="lazy"></a>
+      <div class="d-flex flex-wrap gap-4">
+        <a href="/">Home</a>
+        <a href="/help/">Help</a>
+        <a href="/resellers.html">Resellers</a>
+        <a href="https://www.thexyz.com/account/submitticket.php" rel="noopener">Contact</a>
+        <a href="https://app.mxglide.com/login">Log in</a>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mono fs-8">
+      <p class="mb-0">&copy; <span data-year>2026</span> MXGlide &middot; built by <a href="https://www.thexyz.com/" rel="noopener">Thexyz</a></p>
+      <p class="mb-0"><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/security.html">Security</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
